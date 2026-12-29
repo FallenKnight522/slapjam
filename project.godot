@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SlapJam"
-run/main_scene="uid://crn2k7qvcu4xx"
+run/main_scene="uid://blm4tw7hhr2ys"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

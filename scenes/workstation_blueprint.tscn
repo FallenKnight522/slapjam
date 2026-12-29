@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://blm4tw7hhr2ys"]
+
+[ext_resource type="Script" uid="uid://ct1l8bgt7rop4" path="res://scripts/workstation_blueprint.gd" id="1_bk85g"]
+[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_bk85g"]
+
+[sub_resource type="Gradient" id="Gradient_8lhy8"]
+interpolation_mode = 2
+colors = PackedColorArray(0.6, 0.6, 0.6, 0, 0.4, 0.4, 0.4, 0.8666667)
+
+[node name="WorkstationBlueprint" type="Control" unique_id=1093671012]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=89890942]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1587652790]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=1788228590]
+z_index = -2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=878466355]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer" unique_id=2074540245]
+layout_mode = 2
+text = "LEAVE"
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1865139937]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer2" unique_id=410130614]
+layout_mode = 2
+size_flags_stretch_ratio = 4.0
+texture = ExtResource("2_bk85g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=557757437]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer3" unique_id=615570122]
+layout_mode = 2
+size_flags_stretch_ratio = 4.0
+texture = ExtResource("2_bk85g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=35175566]
+z_index = -1
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(1, 1, 0.6666667, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=648703087]
+script = ExtResource("1_bk85g")
+
+[node name="SwipeTrail" type="Line2D" parent="Node2D" unique_id=864126052]
+z_index = 10
+width = 18.0
+gradient = SubResource("Gradient_8lhy8")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[connection signal="gesture_detected" from="Node2D" to="Node2D" method="_dispatch_gesture"]
