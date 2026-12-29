@@ -6,3 +6,5 @@ offset_top = 143.0
 offset_right = 266.0
 offset_bottom = 174.0
 text = "Tap me"
+
+[node name="Node" type="Node" parent="." unique_id=702803748]
