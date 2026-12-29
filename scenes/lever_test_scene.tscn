@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bcx154n0kte64"]
+
+[ext_resource type="Script" uid="uid://bgggwkcq5tx03" path="res://scripts/lever_test_scene.gd" id="1_htk1q"]
+
+[node name="LeverTestScene" type="Control" unique_id=575566191]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_htk1q")
+
+[node name="Button" type="Button" parent="." unique_id=83620872]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Pull"
+
+[node name="Label" type="Label" parent="." unique_id=1859771590]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Ready"
+
+[connection signal="pressed" from="Button" to="." method="_on_lever_button_pressed"]
