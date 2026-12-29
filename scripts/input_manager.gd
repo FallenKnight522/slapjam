@@ -1,4 +1,4 @@
-extends Node2D
+extends  StationScene
 class_name InputManager
 
 @onready var trail: Line2D = $SwipeTrail
