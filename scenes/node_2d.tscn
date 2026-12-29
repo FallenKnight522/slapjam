@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://crn2k7qvcu4xx"]
+
+[node name="Node2D" type="Button" unique_id=2117263116]
+offset_left = 201.0
+offset_top = 143.0
+offset_right = 266.0
+offset_bottom = 174.0
+text = "Tap me"
