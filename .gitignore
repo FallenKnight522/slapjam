@@ -6,6 +6,7 @@
 .import/
 
 # Local export artifacts & credentials
+export/
 *.zip
 export.cfg
 export_credentials.cfg
