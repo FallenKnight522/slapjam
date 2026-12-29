@@ -31,6 +31,17 @@ window/handheld/orientation=1
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/gdUnit4/plugin.cfg")
 
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": []
+}
+move_right={
+"deadzone": 0.2,
+"events": []
+}
+
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true

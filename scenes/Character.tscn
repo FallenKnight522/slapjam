@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dewistysxmho2"]
+
+[ext_resource type="Script" uid="uid://bdnotr2b3t064" path="res://scenes/character_body_2d.gd" id="1_apuoc"]
+[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_rguqb"]
+[ext_resource type="Texture2D" uid="uid://b6hhh6cgc5usq" path="res://assets/sprites/SipkaDoprava.png" id="3_apuoc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
+size = Vector2(116, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xt4gh"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fwsyb"]
+load_path = "res://.godot/imported/Sipka.png-675dd83068139e204a129e82c8a64f49.ctex"
+
+[node name="Node2D" type="Node2D" unique_id=359680661]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=648323598]
+motion_mode = 1
+script = ExtResource("1_apuoc")
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterBody2D" unique_id=1907874525]
+texture = ExtResource("2_rguqb")
+
+[node name="CharacterCollider" type="CollisionShape2D" parent="CharacterBody2D" unique_id=68299293]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_61uux")
+
+[node name="InteractionArea" type="Area2D" parent="CharacterBody2D" unique_id=991276479]
+position = Vector2(1, 1)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/InteractionArea" unique_id=1496297111]
+scale = Vector2(10.075, 10.075)
+shape = SubResource("RectangleShape2D_xt4gh")
+
+[node name="MobileControls" type="CanvasLayer" parent="." unique_id=1928753712]
+
+[node name="Screen" type="Control" parent="MobileControls" unique_id=1728043090]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftAnchor" type="Control" parent="MobileControls/Screen" unique_id=1040872927]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="Left_Button" type="TouchScreenButton" parent="MobileControls/Screen/LeftAnchor" unique_id=2099629193]
+position = Vector2(30, -110)
+texture_normal = SubResource("CompressedTexture2D_fwsyb")
+action = "move_left"
+
+[node name="RightAnchor" type="Control" parent="MobileControls/Screen" unique_id=1532416090]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Right_Button" type="TouchScreenButton" parent="MobileControls/Screen/RightAnchor" unique_id=57882218]
+position = Vector2(-110, -110)
+texture_normal = ExtResource("3_apuoc")
+action = "move_right"
