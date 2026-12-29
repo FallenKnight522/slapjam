@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ccv5sp2v4n5j8"]
+
+[node name="Node2D" type="Node2D" unique_id=268306007]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1012968542]

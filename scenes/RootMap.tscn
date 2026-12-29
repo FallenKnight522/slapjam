@@ -1,15 +1,24 @@
 [gd_scene format=3 uid="uid://dhf1g1u50ukgo"]
 
+[ext_resource type="Script" uid="uid://c0urq8xsu38ln" path="res://scripts/root_map.gd" id="1_3fihw"]
 [ext_resource type="PackedScene" uid="uid://dewistysxmho2" path="res://scenes/Character.tscn" id="1_28uxv"]
 [ext_resource type="PackedScene" uid="uid://crfhoxhcuc1lw" path="res://scenes/interactable.tscn" id="2_5xh6j"]
+[ext_resource type="Script" uid="uid://dcvqq78nykvmt" path="res://scripts/scene_changing.gd" id="4_xnm33"]
 
-[node name="Node2D" type="Node2D" unique_id=1232846331]
+[node name="RootMap" type="Control" unique_id=1375306297]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3fihw")
 
 [node name="Node2D" parent="." unique_id=359680661 instance=ExtResource("1_28uxv")]
 position = Vector2(382, 210)
 
-[node name="péro" parent="." unique_id=1361813966 instance=ExtResource("2_5xh6j")]
+[node name="door" parent="." unique_id=1361813966 instance=ExtResource("2_5xh6j")]
 position = Vector2(566, 152)
+script = ExtResource("4_xnm33")
+goto = ""
 
-[node name="penis" parent="." unique_id=1225750201 instance=ExtResource("2_5xh6j")]
+[node name="workstation" parent="." unique_id=1225750201 instance=ExtResource("2_5xh6j")]
 position = Vector2(49, 148)
+script = ExtResource("4_xnm33")
+goto = "cutting_board"

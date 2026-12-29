@@ -21,4 +21,7 @@ func set_in_range(in_range: bool) -> void:
 
 func _on_button_pressed() -> void:
 	if player_in_range:
+		interraction()
+		
+func interraction():
 		print("Interaction with: ", name)

@@ -3,7 +3,9 @@ extends Control
 
 
 const SCENES := {
-	#"root_map": preload("res://scenes/root_map.tscn"),
+	"root_map": preload("res://scenes/RootMap.tscn"),
+	"cutting_board": preload("res://scenes/cutting_board.tscn"),
+	#"stove": preload("res://scenes/workstation_stove.tscn"),
 	#"stove": preload("res://scenes/workstation_stove.tscn"),
 	#"sink": preload("res://scenes/workstation_sink.tscn"),
 }
@@ -17,7 +19,7 @@ func _ready() -> void:
 	start_new_run()
 
 func start_new_run() -> void:
-	run_data = run_data.new()
+	run_data = rundata.new()
 	_run_active = true
 
 	run_data.run_over.connect(_on_run_over)
@@ -44,6 +46,7 @@ func switch_scene(scene_id: String) -> void:
 	# 2. Instantiate and mount new scene
 	var instance := SCENES[scene_id].instantiate() as StationScene
 	_current_scene = instance
+	active_scene.add_child(instance)
 
 	# 3. Wire communication
 	_current_scene.scene_requested.connect(switch_scene)
