@@ -7,6 +7,7 @@
 
 # Local export artifacts & credentials
 export/
+reports/
 *.zip
 export.cfg
 export_credentials.cfg
