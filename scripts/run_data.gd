@@ -18,7 +18,7 @@ func tick_timer(delta: float) -> void:
 	time_left = maxf(0.0, time_left - delta)
 	if time_left <= 0.0:
 		hunger-=1
-		hunger_changed.emit()
+		hunger_changed.emit(hunger)
 		if hunger <=0:
 			run_over.emit("time_up")
 

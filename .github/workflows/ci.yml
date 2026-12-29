@@ -36,6 +36,8 @@ jobs:
           headless: false
           arguments: "--ignoreHeadlessMode"
           timeout: 5
+          publish-report: false
+          upload-report: false
 
       - name: Upload test report
         if: ${{ ! cancelled() }}
@@ -51,6 +53,9 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

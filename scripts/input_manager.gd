@@ -75,9 +75,15 @@ func _classify_gesture(pts: Array[Vector2]) -> String:
 	var dirs: Array[String] = []
 	for i in range(1, pts.size()):
 		var step := pts[i] - pts[i - 1]
+		if step.is_zero_approx() or (not dirs.is_empty() and step.length() < 15.0):
+			continue
 		var dir := _vector_to_cardinal(step)
 		if dirs.is_empty() or dirs[-1] != dir:
 			dirs.append(dir)
+
+	# All recorded points were identical (clean tap)
+	if dirs.is_empty():
+		return ""
 
 	if dirs.size() == 1:
 		var total_delta := pts[-1] - pts[0]

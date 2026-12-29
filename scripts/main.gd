@@ -3,6 +3,7 @@ extends Control
 
 
 const SCENES := {
+	## TODO - remember where on root i left of and return there
 	"root_map": preload("res://scenes/RootMap.tscn"),
 	"cutting_board": preload("res://scenes/cutting_board.tscn"),
 	#"stove": preload("res://scenes/workstation_stove.tscn"),
