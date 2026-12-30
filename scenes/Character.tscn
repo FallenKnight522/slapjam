@@ -1,14 +1,84 @@
 [gd_scene format=3 uid="uid://dewistysxmho2"]
 
 [ext_resource type="Script" uid="uid://bdnotr2b3t064" path="res://scripts/character_body_2d.gd" id="1_apuoc"]
-[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_rguqb"]
+[ext_resource type="Texture2D" uid="uid://r601n0kbuser" path="res://assets/sprites/animations/PlayerWalk.png" id="2_rguqb"]
 [ext_resource type="Texture2D" uid="uid://b6hhh6cgc5usq" path="res://assets/sprites/SipkaDoprava.png" id="3_apuoc"]
 [ext_resource type="PackedScene" uid="uid://cnut6gw4d3g1b" path="res://scenes/mobile_controls.tscn" id="3_rguqb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
-size = Vector2(116, 120)
+size = Vector2(15, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xt4gh"]
+size = Vector2(20, 13.23408)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pry4r"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwsyb"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25pii"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exdhi"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rguqb"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r87yu"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfeyu"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r68wp"]
+atlas = ExtResource("2_rguqb")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_61uux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pry4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwsyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25pii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exdhi")
+}],
+"loop": 1,
+"name": &"WalkDown",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rguqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r87yu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfeyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r68wp")
+}],
+"loop": 1,
+"name": &"WalkUp",
+"speed": 4.0
+}]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fwsyb"]
 load_path = "res://.godot/imported/Sipka.png-675dd83068139e204a129e82c8a64f49.ctex"
@@ -16,25 +86,30 @@ load_path = "res://.godot/imported/Sipka.png-675dd83068139e204a129e82c8a64f49.ct
 [node name="Node2D" type="Node2D" unique_id=359680661]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=648323598]
+position = Vector2(32, 64)
 motion_mode = 1
 script = ExtResource("1_apuoc")
 
-[node name="CharacterSprite" type="Sprite2D" parent="CharacterBody2D" unique_id=1907874525]
-texture = ExtResource("2_rguqb")
-
 [node name="CharacterCollider" type="CollisionShape2D" parent="CharacterBody2D" unique_id=68299293]
-position = Vector2(1, -1)
+position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_61uux")
 
 [node name="InteractionArea" type="Area2D" parent="CharacterBody2D" unique_id=991276479]
 position = Vector2(1, 1)
+scale = Vector2(0.24, 0.24)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/InteractionArea" unique_id=1496297111]
+position = Vector2(0, -4.166626)
 scale = Vector2(10.075, 10.075)
 shape = SubResource("RectangleShape2D_xt4gh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1854514736]
+sprite_frames = SubResource("SpriteFrames_61uux")
+animation = &"WalkUp"
+frame_progress = 0.2349208
 
 [node name="MobileControls2" parent="." unique_id=1998011472 instance=ExtResource("3_rguqb")]
 
@@ -53,11 +128,6 @@ anchor_top = 0.5
 anchor_bottom = 0.5
 grow_vertical = 2
 
-[node name="Left_Button" type="TouchScreenButton" parent="MobileControls2/Screen/LeftAnchor" unique_id=2099629193]
-position = Vector2(30, -110)
-texture_normal = SubResource("CompressedTexture2D_fwsyb")
-action = "move_left"
-
 [node name="RightAnchor" type="Control" parent="MobileControls2/Screen" unique_id=1532416090]
 layout_mode = 1
 anchors_preset = 6
@@ -68,7 +138,16 @@ anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Right_Button" type="TouchScreenButton" parent="MobileControls2/Screen/RightAnchor" unique_id=57882218]
-position = Vector2(-110, -110)
+[node name="Up_Button" type="TouchScreenButton" parent="." unique_id=2099629193]
+position = Vector2(40, 80)
+rotation = 1.5707964
+texture_normal = SubResource("CompressedTexture2D_fwsyb")
+shape_centered = false
+action = "move_up"
+
+[node name="Down_Button" type="TouchScreenButton" parent="." unique_id=57882218]
+position = Vector2(40, 98)
+rotation = 1.5707964
 texture_normal = ExtResource("3_apuoc")
-action = "move_right"
+shape_centered = false
+action = "move_down"
