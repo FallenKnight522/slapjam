@@ -1,23 +1,24 @@
 [gd_scene format=3 uid="uid://blm4tw7hhr2ys"]
 
 [ext_resource type="Script" uid="uid://ct1l8bgt7rop4" path="res://scripts/workstation_blueprint.gd" id="1_bk85g"]
-[ext_resource type="Script" uid="uid://bv1kmpp8yudso" path="res://scripts/workstationscene.gd" id="1_g2exv"]
+[ext_resource type="Script" uid="uid://dn83fxpolsrdd" path="res://scripts/pantry.gd" id="1_f7b27"]
+[ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_f7b27"]
 [ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="4_anwtt"]
 [ext_resource type="Texture2D" uid="uid://dccrxphitb24g" path="res://assets/sprites/ServingStation1.png" id="5_f7b27"]
-
-[sub_resource type="Gradient" id="Gradient_8lhy8"]
-interpolation_mode = 2
-colors = PackedColorArray(0.6, 0.6, 0.6, 0, 0.4, 0.4, 0.4, 0.8666667)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_61uux"]
 atlas = ExtResource("5_f7b27")
 region = Rect2(128, 128, 64, 128)
 
+[sub_resource type="Gradient" id="Gradient_8lhy8"]
+interpolation_mode = 2
+colors = PackedColorArray(0.6, 0.6, 0.6, 0, 0.4, 0.4, 0.4, 0.8666667)
+
 [node name="WorkstationBlueprint" type="Control" unique_id=1093671012]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
-script = ExtResource("1_g2exv")
+script = ExtResource("1_f7b27")
 
 [node name="exit" type="Button" parent="." unique_id=2074540245]
 layout_mode = 0
@@ -40,17 +41,10 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="iterm" type="Sprite2D" parent="." unique_id=1844090610]
-
-[node name="Node2D" type="Node2D" parent="." unique_id=648703087]
-script = ExtResource("1_bk85g")
-
-[node name="SwipeTrail" type="Line2D" parent="Node2D" unique_id=864126052]
-z_index = 10
-width = 18.0
-gradient = SubResource("Gradient_8lhy8")
-joint_mode = 2
-begin_cap_mode = 2
-end_cap_mode = 2
+z_index = 1
+position = Vector2(0, 14.999999)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_f7b27")
 
 [node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("4_anwtt")]
 
@@ -58,6 +52,19 @@ end_cap_mode = 2
 z_index = -1
 texture = SubResource("AtlasTexture_61uux")
 
+[node name="InputManager" type="Node2D" parent="." unique_id=648703087]
+script = ExtResource("1_bk85g")
+
+[node name="TrailLayer" type="CanvasLayer" parent="InputManager" unique_id=1818653488]
+layer = 10
+
+[node name="SwipeTrail" type="Line2D" parent="InputManager/TrailLayer" unique_id=864126052]
+width = 2.0
+gradient = SubResource("Gradient_8lhy8")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
 [connection signal="pressed" from="exit" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="inventory" to="." method="_on_inventory_pressed"]
-[connection signal="gesture_detected" from="Node2D" to="Node2D" method="_dispatch_gesture"]
+[connection signal="gesture_detected" from="InputManager" to="InputManager" method="_dispatch_gesture"]

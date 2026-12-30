@@ -8,16 +8,20 @@ var _emitted: Array[String]
 func before_test() -> void:
 	_emitted = []
 	_im = _create_input_manager()
-	_trail = _im.get_node("SwipeTrail") as Line2D
+	_trail = _im.get_node("TrailLayer/SwipeTrail") as Line2D
 	_im.gesture_detected.connect(func(g: String): _emitted.append(g))
 
 func _create_input_manager(initial_trail_points: Array[Vector2] = []) -> InputManager:
 	var im: InputManager = auto_free(InputManager.new())
+	im.auto_scale_to_viewport = false # Keep test boundaries deterministic at 90.0 px
+	var layer := CanvasLayer.new()
+	layer.name = "TrailLayer"
 	var trail := Line2D.new()
 	trail.name = "SwipeTrail"
 	for p in initial_trail_points:
 		trail.add_point(p)
-	im.add_child(trail)
+	layer.add_child(trail)
+	im.add_child(layer)
 	add_child(im) # Triggers _ready() and resolves @onready var trail
 	return im
 
@@ -70,7 +74,7 @@ func test_classify_simple_swipes_and_boundaries(
 	raw_pts: Array,
 	expected: String,
 	test_parameters := [
-		# Exact MIN_TOTAL_DISTANCE (90.0) and just below (89.9) for all 4 directions
+		# Exact min_total_distance (90.0) and just below (89.9) for all 4 directions
 		[[Vector2(0, 0), Vector2(0, -90.0)], "swipe_u"],
 		[[Vector2(0, 0), Vector2(0, -89.9)], ""],
 		[[Vector2(0, 0), Vector2(0, 90.0)], "swipe_d"],
@@ -170,18 +174,18 @@ func test_classify_tilted_oval_as_circle() -> void:
 	var pts := _make_loop(Vector2(360, 640), 110.0, 55.0, 16, 0.3, true, 1.0, PI / 6.0)
 	assert_str(_im._classify_gesture(pts)).is_equal("circle_ish")
 
-# NOTE: The next 2 tests apply ONLY if you are using Option 2 (_is_circle_geometry).
-# Remove them if you kept Option 1 (_is_circle_pattern), which ignores radius & extra turns.
-func test_geometry_rejects_tiny_circle_and_double_loop() -> void:
-	var tiny := _make_loop(Vector2(360, 640), 20.0, 20.0, 16) # perimeter ~125 < 220
-	assert_str(_im._classify_gesture(tiny)).is_not_equal("circle_ish")
-
-	var double_loop := _make_loop(Vector2(360, 640), 90.0, 90.0, 32, 0.0, true, 2.0)
-	assert_str(_im._classify_gesture(double_loop)).is_not_equal("circle_ish")
-
 # ==============================================================================
-# 4. HELPER FUNCTIONS
+# 4. HELPER FUNCTIONS & VIEWPORT SCALING
 # ==============================================================================
+
+func test_auto_scale_matches_viewport_short_side() -> void:
+	_im.auto_scale_to_viewport = true
+	var vp_size := _im.get_viewport().get_visible_rect().size
+	var expected_scale := minf(vp_size.x, vp_size.y) / InputManager.REFERENCE_SHORT_SIDE
+	assert_float(_im._input_scale()).is_equal_approx(expected_scale, 0.0001)
+
+	_im.auto_scale_to_viewport = false
+	assert_float(_im._input_scale()).is_equal(1.0)
 
 func test_vector_to_cardinal(v: Vector2, expected: String, test_parameters := [
 	[Vector2(10, 0), "R"],
@@ -192,7 +196,7 @@ func test_vector_to_cardinal(v: Vector2, expected: String, test_parameters := [
 	[Vector2(-10, -10), "U"],
 	[Vector2(10, -10), "U"],
 	[Vector2(-10, 10), "D"],
-	[Vector2.ZERO, "U"], # Documents why duplicate release points caused the bug!
+	[Vector2.ZERO, "U"], # Documents why duplicate release points caused the bug
 ]) -> void:
 	assert_str(_im._vector_to_cardinal(v)).is_equal(expected)
 
@@ -230,7 +234,6 @@ func test_clean_tap_and_short_nudge_emit_nothing() -> void:
 	_im._unhandled_input(_touch(0, Vector2(140, 100), false))
 	assert_array(_emitted).is_empty()
 
-# Regression test for Bug #1: apply the fix in _classify_gesture() for these to pass
 func test_release_at_same_position_and_tiny_wobble_preserve_swipe() -> void:
 	# Release exactly on last drag pixel
 	_im._unhandled_input(_touch(0, Vector2(100, 100), true))
@@ -298,18 +301,18 @@ func test_multitouch_ignores_second_finger_until_first_releases() -> void:
 # 6. TRAIL LIFECYCLE & EXPIRATION
 # ==============================================================================
 
-# Regression test for Bug #2: _ready() must clear placeholder editor points
-func test_ready_clears_preexisting_trail_points() -> void:
+func test_ready_clears_preexisting_trail_points_and_keeps_visible() -> void:
 	var dirty_im := _create_input_manager([Vector2(0, 0), Vector2(100, 100)])
-	var dirty_trail := dirty_im.get_node("SwipeTrail") as Line2D
+	var dirty_trail := dirty_im.get_node("TrailLayer/SwipeTrail") as Line2D
 	assert_int(dirty_trail.get_point_count()).is_equal(0)
+	assert_bool(dirty_trail.visible).is_true()
 
 func test_trail_respects_min_spacing() -> void:
 	_im.min_trail_spacing = 10.0
 	_im._unhandled_input(_touch(0, Vector2(0, 0), true))
-	_im._unhandled_input(_drag(0, Vector2(5, 0)))   # < 10 -> ignored
-	_im._unhandled_input(_drag(0, Vector2(9.9, 0))) # < 10 -> ignored
-	_im._unhandled_input(_drag(0, Vector2(10.0, 0)))# >= 10 -> kept
+	_im._unhandled_input(_drag(0, Vector2(5, 0)))    # < 10 -> ignored
+	_im._unhandled_input(_drag(0, Vector2(9.9, 0)))  # < 10 -> ignored
+	_im._unhandled_input(_drag(0, Vector2(10.0, 0))) # >= 10 -> kept
 	_im._process(0.01)
 	assert_int(_trail.get_point_count()).is_equal(2)
 

@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://cnswrioxefbvm"]
-
-[ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_88vr0"]
-
-[node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_88vr0")]

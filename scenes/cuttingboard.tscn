@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7ydpa2atwe4h"]
 
 [ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_2gyt7"]
+[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_nos7h"]
 [ext_resource type="Texture2D" uid="uid://ch3iq5pr52tbx" path="res://assets/sprites/PrknoANoze.png" id="2_s25ri"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_do8yp"]
@@ -22,11 +23,11 @@ region = Rect2(95, 87, 3, 16)
 [node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_2gyt7")]
 
 [node name="inventory" parent="." index="1" unique_id=2127793836]
-offset_left = -12.0
-offset_top = 36.0
-offset_right = 12.0
-offset_bottom = 60.0
-icon = null
+offset_left = -32.0
+offset_top = 34.000004
+offset_right = -8.0
+offset_bottom = 58.000004
+icon = ExtResource("2_nos7h")
 
 [node name="Knife" type="Button" parent="." index="5" unique_id=1142861997]
 layout_mode = 0
