@@ -21,7 +21,6 @@ shape = SubResource("RectangleShape2D_61uux")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1013180498]
 modulate = Color(1, 0, 0, 1)
-texture = ExtResource("2_8o6w2")
 centered = false
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1093112889]

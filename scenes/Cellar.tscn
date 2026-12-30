@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ckgi0enlb6qcs"]
+
+[ext_resource type="PackedScene" uid="uid://18upufnba47d" path="res://scenes/Monster.tscn" id="1_qkgh0"]
+[ext_resource type="Texture2D" uid="uid://jlnmcq4dpraa" path="res://assets/sprites/Mriz.png" id="2_h3rka"]
+
+[sub_resource type="Gradient" id="Gradient_6v3eu"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.75301206)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_61uux"]
+gradient = SubResource("Gradient_6v3eu")
+fill = 1
+fill_from = Vector2(0.496, 0.508)
+fill_to = Vector2(0.74347824, 0.82608694)
+
+[node name="Node2D" type="Node2D" unique_id=839868081]
+
+[node name="Monster" parent="." unique_id=485424188 instance=ExtResource("1_qkgh0")]
+
+[node name="Rails" type="Sprite2D" parent="Monster" unique_id=1704911896]
+position = Vector2(32, 64)
+texture = ExtResource("2_h3rka")
+
+[node name="MainLight" type="PointLight2D" parent="Monster" unique_id=799270608]
+position = Vector2(32, 64)
+energy = 0.75
+texture = SubResource("GradientTexture2D_61uux")

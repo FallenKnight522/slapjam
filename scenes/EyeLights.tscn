@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[sub_resource type="GDScript" id="GDScript_rilrq"]
+script/source = "extends Node2D
+
+# Vertical movement of the eyes in the 12-frame Popel sprite sheet.
+const LIFT = [0, 0, 1, 2, 3, 3, 3, 2, 2, 1, 0, 0]
+@onready var monster := get_parent() as AnimatedSprite2D
+
+func _ready() -> void:
+ if monster == null:
+  push_error(\"Place EyeLights directly under AnimatedSprite2D.\")
+  return
+ monster.frame_changed.connect(_sync)
+ monster.animation_changed.connect(_sync)
+ _sync()
+
+func _sync() -> void:
+ if monster == null or monster.sprite_frames == null:
+  return
+ var frames := monster.sprite_frames
+ var anim := monster.animation
+ if not frames.has_animation(anim) or frames.get_frame_count(anim) != LIFT.size():
+  hide()
+  return
+ show()
+ var origin := monster.offset
+ if monster.centered:
+  origin -= Vector2(32,64)
+ var left := Vector2(21.2,45.8 - LIFT[monster.frame])
+ var right := Vector2(40.4,42.4 - LIFT[monster.frame])
+ if monster.flip_h:
+  left.x = 64 - left.x
+  right.x = 64 - right.x
+ if monster.flip_v:
+  left.y = 128 - left.y
+  right.y = 128 - right.y
+ $LeftEye.position = origin + left
+ $RightEye.position = origin + right
+"
+
+[sub_resource type="Gradient" id="Gradient_7l4nk"]
+offsets = PackedFloat32Array(0, 0.22, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8627451, 0.8627451, 0.8627451, 1, 0.21568628, 0.21568628, 0.21568628, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_76l13"]
+gradient = SubResource("Gradient_7l4nk")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="EyeLights" type="Node2D" unique_id=1042127078]
+script = SubResource("GDScript_rilrq")
+
+[node name="LeftEye" type="PointLight2D" parent="." unique_id=1116321174]
+position = Vector2(-10.8, -18.2)
+color = Color(1, 0.0627451, 0.0627451, 1)
+energy = 1.65
+texture = SubResource("GradientTexture2D_76l13")
+texture_scale = 0.25
+
+[node name="RightEye" type="PointLight2D" parent="." unique_id=1348392249]
+position = Vector2(8.4, -21.6)
+color = Color(1, 0.0627451, 0.0627451, 1)
+energy = 1.65
+texture = SubResource("GradientTexture2D_76l13")
+texture_scale = 0.25
