@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://wjpiqvhg03cp" path="res://assets/sprites/HallwayEmpty.png" id="9_a76en"]
 [ext_resource type="Texture2D" uid="uid://dey8hucjlcvdj" path="res://assets/sprites/Stair.png" id="9_pbgay"]
 [ext_resource type="PackedScene" uid="uid://eovl1jiudrk" path="res://scenes/interactablePantryDoor.tscn" id="10_1n3hr"]
+[ext_resource type="PackedScene" uid="uid://bq2i7qbjhlgo2" path="res://scenes/Clock.tscn" id="12_oyjlc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
 size = Vector2(64, 6)
@@ -67,3 +68,6 @@ shape = SubResource("RectangleShape2D_61uux")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1944095490]
 position = Vector2(33, 131)
 shape = SubResource("RectangleShape2D_61uux")
+
+[node name="Node2D2" parent="." unique_id=1468933693 instance=ExtResource("12_oyjlc")]
+position = Vector2(55, 7)
