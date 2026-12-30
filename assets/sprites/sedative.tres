@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://d2qm0h56qacjs"]
+
+[ext_resource type="Texture2D" uid="uid://c8c4dwwhtfeoj" path="res://assets/sprites/animations/SedtiveTank.png" id="1_jc4mu"]
+
+[resource]
+atlas = ExtResource("1_jc4mu")
+region = Rect2(202, 178, 44, 27)

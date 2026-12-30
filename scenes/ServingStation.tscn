@@ -1,19 +1,9 @@
-[gd_scene format=3 uid="uid://copwuyko8p6u3"]
+[gd_scene format=3 uid="uid://hbd7va21y0wv"]
 
+[ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_85iq3"]
 [ext_resource type="Texture2D" uid="uid://dccrxphitb24g" path="res://assets/sprites/ServingStation1.png" id="1_l2cth"]
+[ext_resource type="Script" uid="uid://0gnmkq0rwxja" path="res://scripts/serving_station.gd" id="2_34rsq"]
 [ext_resource type="Texture2D" uid="uid://c8c4dwwhtfeoj" path="res://assets/sprites/animations/SedtiveTank.png" id="2_riiet"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_61uux"]
-atlas = ExtResource("1_l2cth")
-region = Rect2(128, 128, 64, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xt4gh"]
-atlas = ExtResource("1_l2cth")
-region = Rect2(145, 49, 30, 30)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_do8yp"]
-atlas = ExtResource("1_l2cth")
-region = Rect2(22, 189, 23, 5)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_34rsq"]
 atlas = ExtResource("2_riiet")
@@ -111,7 +101,7 @@ region = Rect2(64, 384, 64, 128)
 atlas = ExtResource("2_riiet")
 region = Rect2(128, 384, 64, 128)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_61uux"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_riiet"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -191,32 +181,291 @@ animations = [{
 "speed": 4.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_72l0m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5i6v"]
+atlas = ExtResource("1_l2cth")
+region = Rect2(22, 189, 23, 5)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_riiet"]
+load_path = "res://.godot/imported/ServingStation1.png-634ca71cc47e3a99f8f5f81f84da53f2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxev4"]
+atlas = SubResource("CompressedTexture2D_riiet")
+region = Rect2(22, 189, 23, 5)
+
+[sub_resource type="Animation" id="Animation_34rsq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(541, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_rxev4")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Button:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_2hrvd"]
+resource_name = "draw_sedative"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(368, 144)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("AtlasTexture_rxev4")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Button:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybc6q"]
 atlas = ExtResource("1_l2cth")
 region = Rect2(81, 189, 28, 5)
 
-[node name="Node2D" type="Node2D" unique_id=1763138985]
+[sub_resource type="Animation" id="Animation_ht4pg"]
+resource_name = "draw_sedative_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(368, 144), Vector2(368, 144), Vector2(380, 144)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_rxev4"), SubResource("AtlasTexture_ybc6q")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Button:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
-[node name="Table" type="Sprite2D" parent="." unique_id=1921897556]
-position = Vector2(32, 64)
-texture = SubResource("AtlasTexture_61uux")
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7nl8"]
+atlas = ExtResource("1_l2cth")
+region = Rect2(22, 189, 23, 5)
 
-[node name="Plate" type="Sprite2D" parent="." unique_id=561276449]
-position = Vector2(32, 80)
-texture = SubResource("AtlasTexture_xt4gh")
+[sub_resource type="Animation" id="Animation_bq2fl"]
+resource_name = "draw_sedative_3"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0333333, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333333, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(380, 144), Vector2(538, 588)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.6666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("AtlasTexture_ybc6q"), SubResource("AtlasTexture_i7nl8")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Button:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
-[node name="SyringeEmpty" type="Sprite2D" parent="." unique_id=832233400]
-position = Vector2(24, 8)
-texture = SubResource("AtlasTexture_do8yp")
-centered = false
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4qadm"]
+_data = {
+&"RESET": SubResource("Animation_34rsq"),
+&"draw_sedative": SubResource("Animation_2hrvd"),
+&"draw_sedative_2": SubResource("Animation_ht4pg"),
+&"draw_sedative_3": SubResource("Animation_bq2fl")
+}
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=433030208]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2cth"]
+atlas = ExtResource("1_l2cth")
+region = Rect2(145, 49, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85iq3"]
+atlas = ExtResource("1_l2cth")
+region = Rect2(128, 128, 64, 128)
+
+[node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_85iq3")]
+script = ExtResource("2_34rsq")
+station_name = "serving_station"
+
+[node name="Panel2" type="MarginContainer" parent="VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1587652790) index="0" unique_id=106056082]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/Panel2" index="0" unique_id=125513951]
 position = Vector2(0, -24)
-sprite_frames = SubResource("SpriteFrames_61uux")
-frame_progress = 0.9631674
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_riiet")
+autoplay = "default"
 centered = false
 
-[node name="FullSyringe" type="Sprite2D" parent="." unique_id=143303735]
-position = Vector2(8, 56)
-texture = SubResource("AtlasTexture_72l0m")
-centered = false
+[node name="Panel" parent="VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1587652790) index="1" unique_id=1788228590]
+size_flags_stretch_ratio = 2.0
+
+[node name="Panel" type="MarginContainer" parent="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1141081210) index="0" unique_id=1434068954]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1141081210) index="1" unique_id=1321407991]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("AtlasTexture_b5i6v")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1141081210) index="2" unique_id=1247164651]
+visible = false
+z_index = 1
+position = Vector2(541, 0)
+rotation = -3.1415925
+scale = Vector2(7, 7)
+texture = SubResource("AtlasTexture_rxev4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1141081210) index="3" unique_id=1959365191]
+libraries/ = SubResource("AnimationLibrary_4qadm")
+
+[node name="TextureRect2" parent="VBoxContainer/MarginContainer2/VBoxContainer" parent_id_path=PackedInt32Array(434295278) index="1" unique_id=2062092193]
+texture = SubResource("AtlasTexture_l2cth")
+
+[node name="Texture_react" parent="." index="1" unique_id=1527925732]
+texture = SubResource("AtlasTexture_85iq3")
+
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
