@@ -18,6 +18,10 @@ func _on_enter() -> void:
 
 func wire_item():
 	inventory.icon = run_data.item.icon
+	if item_in_scene.empty_item():
+		item_picture.hide()
+	else:
+		item_picture.texture = item_in_scene.icon
 	inventory.disabled  = ! ( run_data.item.can_transform_at(station_name) or item_in_scene.can_transform_at(station_name))
 	
 	
