@@ -1,9 +1,9 @@
 extends StationScene
 class_name  workstation
-@onready var inventory: Button = $VBoxContainer/MarginContainer3/inventory
+@onready var inventory: Button = $inventory
 @export var station_name: String = ""
 var item_in_scene: ItemData	
-@onready var item_picture: Sprite2D = $VBoxContainer/MarginContainer2/VBoxContainer/TextureRect2/Sprite2D
+@onready var item_picture: Sprite2D = $iterm
 
 
 

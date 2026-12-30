@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dewistysxmho2" path="res://scenes/Character.tscn" id="1_28uxv"]
 [ext_resource type="PackedScene" uid="uid://crfhoxhcuc1lw" path="res://scenes/interactable.tscn" id="2_5xh6j"]
 [ext_resource type="Script" uid="uid://dcvqq78nykvmt" path="res://scripts/scene_changing.gd" id="4_xnm33"]
+[ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="5_o5hps"]
 
 [node name="RootMap" type="Control" unique_id=1375306297]
 layout_mode = 3
@@ -11,14 +12,19 @@ anchors_preset = 0
 script = ExtResource("1_3fihw")
 
 [node name="Node2D" parent="." unique_id=359680661 instance=ExtResource("1_28uxv")]
-position = Vector2(382, 210)
+position = Vector2(0, -35)
+scale = Vector2(0.2, 0.2)
 
 [node name="door" parent="." unique_id=1361813966 instance=ExtResource("2_5xh6j")]
-position = Vector2(566, 152)
+position = Vector2(16, -57)
+scale = Vector2(0.1, 0.1)
 script = ExtResource("4_xnm33")
 goto = "pantry"
 
 [node name="workstation" parent="." unique_id=1225750201 instance=ExtResource("2_5xh6j")]
-position = Vector2(49, 148)
+position = Vector2(-30.00003, 2.9999924)
+scale = Vector2(0.1, 0.1)
 script = ExtResource("4_xnm33")
 goto = "serving_station"
+
+[node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("5_o5hps")]

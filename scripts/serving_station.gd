@@ -1,5 +1,5 @@
 extends workstation
-@onready var animation_player: AnimationPlayer = $VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $"VBoxContainer_MarginContainer2_VBoxContainer_HBoxContainer#AnimationPlayer"
 var sedative_scene = 0
 @onready var input: Workstation = $Node2D
 

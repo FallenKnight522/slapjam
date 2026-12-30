@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://f6qj783yopsf"]
 
 [ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_sme7c"]
-[ext_resource type="Texture2D" uid="uid://d4kqwrlh5om4f" path="res://assets/sprites/Pantry.png" id="2_6v2oc"]
 [ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_k0gg1"]
 [ext_resource type="Script" uid="uid://bt048ngnird0m" path="res://scripts/apple.gd" id="3_qbij2"]
 [ext_resource type="Texture2D" uid="uid://cpjrxywf58tx0" path="res://reports/report_1/css/logo.png" id="4_qbij2"]
@@ -9,19 +8,11 @@
 [node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_sme7c")]
 station_name = "pantry"
 
-[node name="TextureRect2" parent="VBoxContainer/MarginContainer2/VBoxContainer" parent_id_path=PackedInt32Array(434295278) index="1" unique_id=2062092193]
-texture = null
-
-[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2" parent_id_path=PackedInt32Array(1865139937) index="1" unique_id=1246569412]
-layout_mode = 2
+[node name="VBoxContainer_MarginContainer2#Button" type="Button" parent="." index="1" unique_id=1246569412]
+layout_mode = 0
 icon = ExtResource("2_k0gg1")
 alignment = 0
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_qbij2")
 icon2 = ExtResource("4_qbij2")
-
-[node name="Texture_react" parent="." index="1" unique_id=1527925732]
-texture = ExtResource("2_6v2oc")
-
-[connection signal="pressed" from="VBoxContainer/MarginContainer2/Button" to="VBoxContainer/MarginContainer2/Button" method="_on_pressed"]

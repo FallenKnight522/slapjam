@@ -1,5 +1,5 @@
 extends Button
-@onready var pantry: workstation = $"../../.."
+@onready var pantry: workstation = $".."
 @export var icon2: Texture
 
 func _on_pressed() -> void:
