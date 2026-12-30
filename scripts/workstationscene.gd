@@ -1,6 +1,6 @@
 extends StationScene
 class_name  workstation
-@onready var inventory: Button =$inventory 
+@onready var inventory: Button =$CanvasLayer/inventory
 @export var station_name: String = ""
 var item_in_scene: ItemData	
 @onready var item_picture: Sprite2D = $iterm
