@@ -7,6 +7,8 @@ extends Control
 @export var shake_duration: float = 0.3
 @export var shake_interval: float = 0.05
 
+@export_range(0.0, 3.0, 0.05) var pre_jumpscare_duration: float = 0.8
+
 var shake_tween: Tween
 
 
@@ -195,13 +197,34 @@ func start_death_sequence() -> void:
 	black_screen.show()
 	active_scene.process_mode = Node.PROCESS_MODE_DISABLED
 
-	var fade := create_tween()
-	fade.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	fade.tween_property(black_screen, "modulate:a", 1.0, 2.0)
-	fade.finished.connect(_show_death_screen.bind(black_screen))
+	await _start_death_shake()
 
+	var jumpscare := preload("res://scenes/Jumpscare.tscn").instantiate() as AnimatedSprite2D
+	layer.add_child(jumpscare)
+	black_screen.z_index = 100
+	layer.move_child(black_screen, -1)
+
+	await jumpscare.animation_finished
+	jumpscare.pause()
+
+	# Keep the final bite visible beneath the entire fade.
+	var fade := create_tween()
+	fade.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	fade.tween_property(black_screen, "modulate:a", 1.0, 2.0)
+	await fade.finished
+
+	black_screen.modulate.a = 1.0
+	await get_tree().process_frame
+	jumpscare.queue_free()
+	await _show_death_screen(black_screen)
+
+
+func _start_death_shake() -> void:
+	if pre_jumpscare_duration <= 0.0:
+		return
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:
+		await get_tree().create_timer(pre_jumpscare_duration).timeout
 		return
 
 	# Cancel the normal shake triggered by the last hunger tick.
@@ -210,16 +233,25 @@ func start_death_sequence() -> void:
 
 	var origin := camera.offset
 	var death_shake := create_tween()
-	for i in range(49):
+	var steps := maxi(2, roundi(pre_jumpscare_duration / 0.04))
+	var interval := pre_jumpscare_duration / steps
+	for i in range(steps - 1):
 		var offset := Vector2(randi_range(-4, 4), randi_range(-4, 4))
-		death_shake.tween_property(camera, "offset", origin + offset, 0.04)
-	death_shake.tween_property(camera, "offset", origin, 0.04)
+		death_shake.tween_property(camera, "offset", origin + offset, interval)
+	death_shake.tween_property(camera, "offset", origin, interval)
+	await death_shake.finished
 
 
 func _show_death_screen(black_screen: ColorRect) -> void:
-	# Keep one fully black frame before revealing the new scene.
-	await get_tree().process_frame
+	# Replace the scene under a fully opaque overlay.
 	active_scene.process_mode = Node.PROCESS_MODE_INHERIT
 	switch_scene("death_screen")
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	var reveal := create_tween()
+	reveal.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	reveal.tween_property(black_screen, "modulate:a", 0.0, 0.45)
+	await reveal.finished
 	black_screen.hide()
 	black_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE

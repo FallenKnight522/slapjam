@@ -7,15 +7,15 @@
 blend_mode = 1
 light_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_biyii"]
+[sub_resource type="Gradient" id="Gradient_5034k"]
 offsets = PackedFloat32Array(0.1746988, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_61uux"]
-gradient = SubResource("Gradient_biyii")
+gradient = SubResource("Gradient_5034k")
 fill = 1
 fill_from = Vector2(0.44347826, 0.49565217)
-fill_to = Vector2(0.90434784, 0.16521738)
+fill_to = Vector2(0.9130435, 0.12173913)
 
 [node name="Node2D" type="Node2D" unique_id=1448309765]
 
@@ -38,15 +38,17 @@ theme_override_font_sizes/font_size = 7
 text = "You failed to FEED
  Arnie in time"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Button" type="Button" parent="UI" unique_id=1037429995]
 offset_left = -16.0
-offset_top = 40.0
+offset_top = 44.0
 offset_right = 16.0
-offset_bottom = 57.0
+offset_bottom = 61.0
 theme_override_font_sizes/font_size = 7
 text = "Restart"
 script = ExtResource("2_5034k")
+metadata/_edit_use_anchors_ = true
 
 [node name="DarknessTint" type="CanvasLayer" parent="." unique_id=1134334307]
 follow_viewport_enabled = true
@@ -67,5 +69,7 @@ color = Color(0.0627451, 0.0627451, 0.0627451, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1335618229]
+position = Vector2(0, -4.999999)
+scale = Vector2(1, 1.4062501)
 energy = 0.4
 texture = SubResource("GradientTexture2D_61uux")

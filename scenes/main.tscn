@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_o5qli")
+pre_jumpscare_duration = 1.8
 
 [node name="Active_scene" type="Control" parent="." unique_id=756839102]
 layout_mode = 1
