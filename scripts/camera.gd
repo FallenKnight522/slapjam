@@ -16,3 +16,4 @@ func update_camera() -> void:
 
     print("Viewport: ", get_viewport_rect().size)
     print("Camera zoom: ", zoom)
+    
