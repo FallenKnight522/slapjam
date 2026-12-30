@@ -7,7 +7,7 @@ signal set_inventor(items: ItemData)
 signal invalid_inventory_action(items: ItemData)
 signal run_over(reason: String)
 
-var max_hunger: int = 10
+var max_hunger: int = 2
 var hunger: int = max_hunger
 var time_left: float = 180.0
 var item: ItemData = ItemData.new()
