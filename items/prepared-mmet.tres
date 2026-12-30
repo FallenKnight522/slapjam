@@ -12,5 +12,5 @@ script = ExtResource("2_ge3xj")
 display_name = "Meat"
 icon = SubResource("AtlasTexture_f7b27")
 can_be_eaten = true
-hunger_restore = 100
+hunger_restore = 4
 metadata/_custom_type_script = "uid://d7suvmpsugv"

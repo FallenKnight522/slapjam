@@ -502,7 +502,7 @@ sprite_frames = SubResource("SpriteFrames_riiet")
 autoplay = "default"
 centered = false
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="10" unique_id=872297947]
+[node name="Sprite2D" type="Sprite2D" parent="." index="8" unique_id=872297947]
 position = Vector2(0, 15)
 texture = SubResource("AtlasTexture_7x7he")
 

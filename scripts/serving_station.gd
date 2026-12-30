@@ -4,13 +4,18 @@ var sedative_scene = 0
 
 
 func _ready() -> void:
+	disable_procesing()
+func enable_procesing():
 	sedative_scene = 0
+func disable_procesing():
 	animation_player.play("RESET")
+	sedative_scene = -1
 
 func _on_seringe_pressed() -> void:
-	animation_player.play("draw_sedative")
-	sedative_scene = 1
-	input.bind_gesture("swipe_r", draw_sedative)
+	if sedative_scene == 0:
+		animation_player.play("draw_sedative")
+		sedative_scene = 1
+		input.bind_gesture("swipe_r", draw_sedative)
 
 func draw_sedative():
 	if sedative_scene == 1:

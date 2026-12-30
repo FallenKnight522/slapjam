@@ -26,14 +26,14 @@ region = Rect2(95, 87, 3, 16)
 script = ExtResource("2_cee65")
 station_name = "cutting_board"
 
-[node name="inventory" parent="." index="1" unique_id=2127793836]
+[node name="inventory" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="1" unique_id=2127793836]
 offset_left = -32.0
 offset_top = 34.000004
 offset_right = 688.0
 offset_bottom = 534.0
 icon = ExtResource("2_nos7h")
 
-[node name="Knife" type="Button" parent="." index="5" unique_id=1142861997]
+[node name="Knife" type="Button" parent="." index="4" unique_id=1142861997]
 layout_mode = 0
 offset_left = -8.0
 offset_top = -32.0
@@ -42,16 +42,16 @@ offset_bottom = -7.0
 icon = SubResource("AtlasTexture_do8yp")
 script = ExtResource("4_46jm8")
 
-[node name="CuttingBoard" type="Sprite2D" parent="." index="6" unique_id=1032143526]
+[node name="CuttingBoard" type="Sprite2D" parent="." index="5" unique_id=1032143526]
 position = Vector2(0, 16)
 texture = SubResource("AtlasTexture_72l0m")
 
-[node name="KnifeDecor" type="Sprite2D" parent="." index="7" unique_id=7868326]
+[node name="KnifeDecor" type="Sprite2D" parent="." index="6" unique_id=7868326]
 position = Vector2(-24, -32)
 texture = SubResource("AtlasTexture_jvf17")
 centered = false
 
-[node name="KnifeDecor2" type="Sprite2D" parent="." index="8" unique_id=86518433]
+[node name="KnifeDecor2" type="Sprite2D" parent="." index="7" unique_id=86518433]
 position = Vector2(16, -32)
 texture = SubResource("AtlasTexture_sc6p0")
 centered = false
