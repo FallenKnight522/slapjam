@@ -1,7 +1,7 @@
 extends Button
 var equiped:bool = false
 @onready var workst: workstation = $".."
-@export var ic: Texture2D
+@export var ic: Texture2D = icon
 
 func _on_pressed() -> void:
 	if !workst.item_in_scene.empty_item():

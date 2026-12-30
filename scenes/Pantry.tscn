@@ -74,7 +74,6 @@ vertical_icon_alignment = 2
 expand_icon = true
 script = ExtResource("3_qbij2")
 item_num = 1
-item_count = 5
 
 [node name="VBoxContainer_MarginContainer2#Button5" type="Button" parent="." index="5" unique_id=1138687961]
 layout_mode = 0
@@ -89,12 +88,11 @@ icon_alignment = 1
 vertical_icon_alignment = 2
 expand_icon = true
 script = ExtResource("3_qbij2")
-item_count = 3
 
-[node name="iterm" parent="." index="7" unique_id=1844090610]
+[node name="iterm" parent="." index="6" unique_id=1844090610]
 visible = false
 
-[node name="Background" parent="." index="8" unique_id=738695328]
+[node name="Background" parent="." index="7" unique_id=738695328]
 texture = ExtResource("2_6v2oc")
 
 [connection signal="pressed" from="VBoxContainer_MarginContainer2#Button" to="VBoxContainer_MarginContainer2#Button" method="_on_pressed"]

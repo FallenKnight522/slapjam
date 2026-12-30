@@ -2,7 +2,7 @@
 
 [sub_resource type="GDScript" id="GDScript_bar"]
 script/source = "extends CanvasLayer
-
+var x = 1
 @export_range(0, 100, 1) var top_margin: int = 6
 @onready var bar: TextureProgressBar = $Meter
 
@@ -72,6 +72,7 @@ image = SubResource("Image_pcutq")
 
 [node name="HungerBar" type="CanvasLayer" unique_id=1081968248]
 layer = 10
+visible = false
 script = SubResource("GDScript_bar")
 
 [node name="Meter" type="TextureProgressBar" parent="." unique_id=1588431997]
