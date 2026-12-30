@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c7ydpa2atwe4h"]
+
+[ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_2gyt7"]
+[ext_resource type="Texture2D" uid="uid://ch3iq5pr52tbx" path="res://assets/sprites/PrknoANoze.png" id="2_s25ri"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do8yp"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(90, 151, 8, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72l0m"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(5, 148, 54, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvf17"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(94, 23, 4, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sc6p0"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(95, 87, 3, 16)
+
+[node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_2gyt7")]
+
+[node name="inventory" parent="." index="1" unique_id=2127793836]
+offset_left = -12.0
+offset_top = 36.0
+offset_right = 12.0
+offset_bottom = 60.0
+icon = null
+
+[node name="Knife" type="Button" parent="." index="5" unique_id=1142861997]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = -7.0
+icon = SubResource("AtlasTexture_do8yp")
+
+[node name="CuttingBoard" type="Sprite2D" parent="." index="6" unique_id=1032143526]
+position = Vector2(0, 16)
+texture = SubResource("AtlasTexture_72l0m")
+
+[node name="KnifeDecor" type="Sprite2D" parent="." index="7" unique_id=7868326]
+position = Vector2(-24, -32)
+texture = SubResource("AtlasTexture_jvf17")
+centered = false
+
+[node name="KnifeDecor2" type="Sprite2D" parent="." index="8" unique_id=86518433]
+position = Vector2(16, -32)
+texture = SubResource("AtlasTexture_sc6p0")
+centered = false
