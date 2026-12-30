@@ -3,7 +3,8 @@ extends Interactable
 @export var goto: String = ""
 @export var picture: Texture2D
 
-func _ready():
+func _ready() -> void:
+	super._ready()
 	setpicture(picture)
 
 func interraction():

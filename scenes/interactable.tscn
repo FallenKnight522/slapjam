@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://crfhoxhcuc1lw"]
 
 [ext_resource type="Script" uid="uid://dcnbyuhm1e7ok" path="res://scripts/interactable.gd" id="1_ij5l6"]
-[ext_resource type="Texture2D" uid="uid://br06k40c3v5y4" path="res://assets/sprites/tablebig.png" id="2_w4xns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
 size = Vector2(3.4978137, 3.4978137)
@@ -18,9 +17,7 @@ scale = Vector2(8.005, 8.005)
 shape = SubResource("RectangleShape2D_61uux")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1013180498]
-texture = ExtResource("2_w4xns")
 centered = false
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1093112889]
 modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
-texture_normal = ExtResource("2_w4xns")
