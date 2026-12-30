@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bvmdrjjt534da"]
+
+[ext_resource type="Script" uid="uid://c0urq8xsu38ln" path="res://scripts/root_map.gd" id="1_g7ry6"]
+[ext_resource type="PackedScene" uid="uid://dewistysxmho2" path="res://scenes/Character.tscn" id="2_s1w64"]
+[ext_resource type="PackedScene" uid="uid://crfhoxhcuc1lw" path="res://scenes/interactable.tscn" id="3_b2uc5"]
+[ext_resource type="Script" uid="uid://dcvqq78nykvmt" path="res://scripts/scene_changing.gd" id="4_0cksv"]
+[ext_resource type="Texture2D" uid="uid://bxlsw42gqksvp" path="res://assets/sprites/CuttingBoard.png" id="5_arp7l"]
+[ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="6_evn1i"]
+[ext_resource type="Texture2D" uid="uid://76ams8283gvm" path="res://assets/sprites/ServingStationMini.png" id="7_wsyqm"]
+[ext_resource type="Texture2D" uid="uid://wjpiqvhg03cp" path="res://assets/sprites/HallwayEmpty.png" id="8_q8hon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
+size = Vector2(64, 6)
+
+[node name="RootMap" type="Control" unique_id=1375306297]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_g7ry6")
+
+[node name="Node2D" parent="." unique_id=359680661 instance=ExtResource("2_s1w64")]
+
+[node name="door" parent="." unique_id=1361813966 instance=ExtResource("3_b2uc5")]
+position = Vector2(568, 152)
+script = ExtResource("4_0cksv")
+goto = ""
+picture = ExtResource("5_arp7l")
+
+[node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("6_evn1i")]
+anchor_mode = 0
+
+[node name="Interactable" parent="." unique_id=1300599588 instance=ExtResource("3_b2uc5")]
+position = Vector2(39, 48)
+
+[node name="ServingStationMini" type="Sprite2D" parent="." unique_id=50239208]
+position = Vector2(50, 36)
+texture = ExtResource("7_wsyqm")
+
+[node name="HallwayEmpty" type="Sprite2D" parent="." unique_id=292963963]
+z_index = -1
+position = Vector2(32, 64)
+texture = ExtResource("8_q8hon")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1610257058]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=963308474]
+position = Vector2(32, -3)
+shape = SubResource("RectangleShape2D_61uux")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=264913496]
+position = Vector2(33, 131)
+shape = SubResource("RectangleShape2D_61uux")

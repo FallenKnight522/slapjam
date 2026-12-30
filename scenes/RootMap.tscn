@@ -8,6 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="5_o5hps"]
 [ext_resource type="Texture2D" uid="uid://br06k40c3v5y4" path="res://assets/sprites/tablebig.png" id="7_20aud"]
 [ext_resource type="Texture2D" uid="uid://76ams8283gvm" path="res://assets/sprites/ServingStationMini.png" id="8_8n1rh"]
+[ext_resource type="Texture2D" uid="uid://wjpiqvhg03cp" path="res://assets/sprites/HallwayEmpty.png" id="9_a76en"]
+[ext_resource type="Texture2D" uid="uid://dey8hucjlcvdj" path="res://assets/sprites/Stair.png" id="9_pbgay"]
+[ext_resource type="PackedScene" uid="uid://eovl1jiudrk" path="res://scenes/interactablePantryDoor.tscn" id="10_1n3hr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
+size = Vector2(64, 6)
 
 [node name="RootMap" type="Control" unique_id=1375306297]
 layout_mode = 3
@@ -25,12 +31,39 @@ picture = ExtResource("5_7l1ux")
 [node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("5_o5hps")]
 anchor_mode = 0
 
-[node name="Interactable" parent="." unique_id=1300599588 instance=ExtResource("2_5xh6j")]
+[node name="CuttingBoard" parent="." unique_id=1300599588 instance=ExtResource("2_5xh6j")]
 position = Vector2(39, 48)
 script = ExtResource("4_xnm33")
 goto = ""
 picture = ExtResource("7_20aud")
 
-[node name="ServingStationMini" type="Sprite2D" parent="." unique_id=50239208]
-position = Vector2(50, 36)
-texture = ExtResource("8_8n1rh")
+[node name="ServingBoard" parent="." unique_id=753033584 instance=ExtResource("2_5xh6j")]
+position = Vector2(35, 22)
+script = ExtResource("4_xnm33")
+goto = ""
+picture = ExtResource("8_8n1rh")
+
+[node name="Stairs" parent="." unique_id=1668249928 instance=ExtResource("2_5xh6j")]
+position = Vector2(16, 0)
+script = ExtResource("4_xnm33")
+goto = ""
+picture = ExtResource("9_pbgay")
+
+[node name="HallwayEmpty" type="Sprite2D" parent="." unique_id=401145948]
+z_index = -1
+position = Vector2(32, 64)
+texture = ExtResource("9_a76en")
+
+[node name="DoorPantry" parent="." unique_id=590598470 instance=ExtResource("10_1n3hr")]
+position = Vector2(2, 27)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=49917493]
+position = Vector2(-1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=506739254]
+position = Vector2(32, -3)
+shape = SubResource("RectangleShape2D_61uux")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1944095490]
+position = Vector2(33, 131)
+shape = SubResource("RectangleShape2D_61uux")

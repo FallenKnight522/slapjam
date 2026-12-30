@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://eovl1jiudrk"]
+
+[ext_resource type="PackedScene" uid="uid://crfhoxhcuc1lw" path="res://scenes/interactable.tscn" id="1_arvql"]
+[ext_resource type="Texture2D" uid="uid://dw3t7r25xhb4q" path="res://assets/sprites/PantryDoor.png" id="2_rjlb5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qaiq"]
+atlas = ExtResource("2_rjlb5")
+region = Rect2(0, 7, 6, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_581x7"]
+atlas = ExtResource("2_rjlb5")
+region = Rect2(0, 32, 18, 25)
+
+[node name="Interactable" unique_id=1361813966 instance=ExtResource("1_arvql")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=1013180498]
+texture = SubResource("AtlasTexture_8qaiq")
+
+[node name="TouchScreenButton" parent="." index="2" unique_id=1093112889]
+position = Vector2(0, -7)
+texture_normal = SubResource("AtlasTexture_581x7")
