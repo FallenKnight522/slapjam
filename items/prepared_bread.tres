@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bh74yrhast1fi"]
+
+[ext_resource type="Texture2D" uid="uid://bqqb1b6ojad3p" path="res://assets/sprites/FoodLvl1.png" id="1_foce8"]
+[ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="2_lwhtf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4evvv"]
+atlas = ExtResource("1_foce8")
+region = Rect2(6, 82, 19, 10)
+
+[resource]
+script = ExtResource("2_lwhtf")
+display_name = "prepared_bread"
+icon = SubResource("AtlasTexture_4evvv")
+can_be_eaten = true
+hunger_restore = 20
+metadata/_custom_type_script = "uid://d7suvmpsugv"

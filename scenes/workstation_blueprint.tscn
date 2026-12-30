@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://ct1l8bgt7rop4" path="res://scripts/workstation_blueprint.gd" id="1_bk85g"]
 [ext_resource type="Script" uid="uid://dn83fxpolsrdd" path="res://scripts/pantry.gd" id="1_f7b27"]
-[ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_f7b27"]
+[ext_resource type="Texture2D" uid="uid://bqqb1b6ojad3p" path="res://assets/sprites/FoodLvl1.png" id="2_anwtt"]
 [ext_resource type="Texture2D" uid="uid://dccrxphitb24g" path="res://assets/sprites/ServingStation1.png" id="5_f7b27"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5sn6"]
+atlas = ExtResource("2_anwtt")
+region = Rect2(39, 46, 17, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_61uux"]
 atlas = ExtResource("5_f7b27")
@@ -42,8 +46,7 @@ expand_icon = true
 [node name="iterm" type="Sprite2D" parent="." unique_id=1844090610]
 z_index = 1
 position = Vector2(0, 14.999999)
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("2_f7b27")
+texture = SubResource("AtlasTexture_u5sn6")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=738695328]
 z_index = -1

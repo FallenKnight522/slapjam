@@ -3,15 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_sme7c"]
 [ext_resource type="Texture2D" uid="uid://d4kqwrlh5om4f" path="res://assets/sprites/Pantry.png" id="2_6v2oc"]
 [ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_k0gg1"]
+[ext_resource type="Resource" uid="uid://btclkdjbi4wag" path="res://items/meat.tres" id="3_k3v0g"]
 [ext_resource type="Script" uid="uid://bt048ngnird0m" path="res://scripts/apple.gd" id="3_qbij2"]
+[ext_resource type="Resource" uid="uid://ovf7ukk6g0dj" path="res://items/bread.tres" id="4_u5sn6"]
 [ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="5_3milo"]
+[ext_resource type="Texture2D" uid="uid://bqqb1b6ojad3p" path="res://assets/sprites/FoodLvl1.png" id="7_u5sn6"]
 
-[sub_resource type="Resource" id="Resource_u5qkr"]
-script = ExtResource("5_3milo")
-metadata/_custom_type_script = "uid://d7suvmpsugv"
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s5v0"]
+atlas = ExtResource("7_u5sn6")
+region = Rect2(7, 44, 19, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4f4s"]
+atlas = ExtResource("7_u5sn6")
+region = Rect2(39, 46, 17, 11)
 
 [node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_sme7c")]
-items = Array[ExtResource("5_3milo")]([SubResource("Resource_u5qkr")])
+items = Array[ExtResource("5_3milo")]([ExtResource("3_k3v0g"), ExtResource("4_u5sn6")])
 station_name = "pantry"
 
 [node name="VBoxContainer_MarginContainer2#Button" type="Button" parent="." index="1" unique_id=1246569412]
@@ -56,32 +63,38 @@ item_num = 2
 [node name="VBoxContainer_MarginContainer2#Button4" type="Button" parent="." index="4" unique_id=1388001225]
 layout_mode = 0
 offset_left = 6.0
-offset_top = -19.0
+offset_top = -17.0
 offset_right = 22.0
-offset_bottom = -3.0
-icon = ExtResource("2_k0gg1")
+offset_bottom = -1.0
+icon = SubResource("AtlasTexture_6s5v0")
+flat = true
 alignment = 0
 icon_alignment = 1
+vertical_icon_alignment = 2
 expand_icon = true
 script = ExtResource("3_qbij2")
 item_num = 1
+item_count = 5
 
 [node name="VBoxContainer_MarginContainer2#Button5" type="Button" parent="." index="5" unique_id=1138687961]
 layout_mode = 0
 offset_left = -7.0
-offset_top = -45.0
+offset_top = -40.0
 offset_right = 9.0
-offset_bottom = -29.0
+offset_bottom = -24.0
+icon = SubResource("AtlasTexture_a4f4s")
+flat = true
 alignment = 0
 icon_alignment = 1
+vertical_icon_alignment = 2
 expand_icon = true
 script = ExtResource("3_qbij2")
-item_count = 2
+item_count = 3
 
-[node name="iterm" parent="." index="6" unique_id=1844090610]
+[node name="iterm" parent="." index="7" unique_id=1844090610]
 visible = false
 
-[node name="Background" parent="." index="7" unique_id=738695328]
+[node name="Background" parent="." index="8" unique_id=738695328]
 texture = ExtResource("2_6v2oc")
 
 [connection signal="pressed" from="VBoxContainer_MarginContainer2#Button" to="VBoxContainer_MarginContainer2#Button" method="_on_pressed"]

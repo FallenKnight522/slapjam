@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://y5sfsls0gvv8"]
+
+[ext_resource type="Texture2D" uid="uid://bqqb1b6ojad3p" path="res://assets/sprites/FoodLvl1.png" id="1_cbxtf"]
+[ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="2_x2d7c"]
+[ext_resource type="Resource" uid="uid://g1hf608i321k" path="res://items/prepared-mmet.tres" id="3_usicl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsr0e"]
+atlas = ExtResource("1_cbxtf")
+region = Rect2(38, 64, 17, 11)
+
+[resource]
+script = ExtResource("2_x2d7c")
+display_name = "meat"
+icon = SubResource("AtlasTexture_hsr0e")
+transforms = Dictionary[String, ExtResource("2_x2d7c")]({
+"serving_station": ExtResource("3_usicl")
+})
+metadata/_custom_type_script = "uid://d7suvmpsugv"
