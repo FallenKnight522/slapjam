@@ -468,4 +468,4 @@ texture = SubResource("AtlasTexture_l2cth")
 [node name="Texture_react" parent="." index="1" unique_id=1527925732]
 texture = SubResource("AtlasTexture_85iq3")
 
-[connection signal="pressed" from="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/VBoxContainer/HBoxContainer/Button" to="." method="_on_seringe_pressed"]

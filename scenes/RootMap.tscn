@@ -16,9 +16,9 @@ position = Vector2(382, 210)
 [node name="door" parent="." unique_id=1361813966 instance=ExtResource("2_5xh6j")]
 position = Vector2(566, 152)
 script = ExtResource("4_xnm33")
-goto = ""
+goto = "pantry"
 
 [node name="workstation" parent="." unique_id=1225750201 instance=ExtResource("2_5xh6j")]
 position = Vector2(49, 148)
 script = ExtResource("4_xnm33")
-goto = "cutting_board"
+goto = "serving_station"

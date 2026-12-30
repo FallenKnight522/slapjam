@@ -10,7 +10,7 @@ signal run_over(reason: String)
 var max_hunger: int = 100
 var hunger: int = max_hunger
 var time_left: float = 180.0
-var item: ItemData
+var item: ItemData = ItemData.new()
 
 
 	
@@ -35,3 +35,5 @@ func remove_item() -> void:
 	else:
 		item = ItemData.new()
 		
+func empty_item():
+	return item.empty_item()

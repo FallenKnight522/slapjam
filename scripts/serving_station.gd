@@ -8,7 +8,7 @@ func _ready() -> void:
 	sedative_scene = 0
 	animation_player.play("RESET")
 
-func _on_button_pressed() -> void:
+func _on_seringe_pressed() -> void:
 	animation_player.play("draw_sedative")
 	sedative_scene = 1
 	input.bind_gesture("swipe_r", draw_sedative)

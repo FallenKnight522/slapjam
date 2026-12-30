@@ -1,63 +1,27 @@
-[gd_scene format=3 uid="uid://c8jsqs8fj30ob"]
+[gd_scene format=3 uid="uid://f6qj783yopsf"]
 
-[ext_resource type="Texture2D" uid="uid://d4kqwrlh5om4f" path="res://assets/sprites/Pantry.png" id="1_8g1i1"]
+[ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_sme7c"]
+[ext_resource type="Texture2D" uid="uid://d4kqwrlh5om4f" path="res://assets/sprites/Pantry.png" id="2_6v2oc"]
+[ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_k0gg1"]
+[ext_resource type="Script" uid="uid://bt048ngnird0m" path="res://scripts/apple.gd" id="3_qbij2"]
+[ext_resource type="Texture2D" uid="uid://cpjrxywf58tx0" path="res://reports/report_1/css/logo.png" id="4_qbij2"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p670c"]
-blend_mode = 1
-light_mode = 1
+[node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_sme7c")]
+station_name = "pantry"
 
-[sub_resource type="Gradient" id="Gradient_llxkc"]
+[node name="TextureRect2" parent="VBoxContainer/MarginContainer2/VBoxContainer" parent_id_path=PackedInt32Array(434295278) index="1" unique_id=2062092193]
+texture = null
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_61uux"]
-gradient = SubResource("Gradient_llxkc")
-fill_from = Vector2(0.5304348, 1)
-fill_to = Vector2(0.47826087, 0.40869564)
+[node name="Button" type="Button" parent="VBoxContainer/MarginContainer2" parent_id_path=PackedInt32Array(1865139937) index="1" unique_id=1246569412]
+layout_mode = 2
+icon = ExtResource("2_k0gg1")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_qbij2")
+icon2 = ExtResource("4_qbij2")
 
-[sub_resource type="Gradient" id="Gradient_8g1i1"]
-offsets = PackedFloat32Array(0.37951806, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+[node name="Texture_react" parent="." index="1" unique_id=1527925732]
+texture = ExtResource("2_6v2oc")
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_k0gg1"]
-gradient = SubResource("Gradient_8g1i1")
-fill = 1
-fill_from = Vector2(0.51304346, 0.49130434)
-fill_to = Vector2(0.51304346, 0.43913043)
-
-[node name="Node2D" type="Node2D" unique_id=313628822]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1126617181]
-texture = ExtResource("1_8g1i1")
-centered = false
-
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1236349938]
-color = Color(0.0007459728, 0.0007459731, 0.0007459723, 1)
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=1114218482]
-layer = 2
-
-[node name="DarknessTint" type="CanvasLayer" parent="." unique_id=1945228077]
-
-[node name="ColorRect" type="ColorRect" parent="DarknessTint" unique_id=646718910]
-material = SubResource("CanvasItemMaterial_p670c")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.0627451, 0.0627451, 0.0627451, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1944057697]
-position = Vector2(32, 16)
-color = Color(1, 0.827451, 0.627451, 1)
-energy = 1.15
-texture = SubResource("GradientTexture2D_61uux")
-texture_scale = 3.5
-
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=477934402]
-position = Vector2(30, 24)
-color = Color(1, 0.827451, 0.627451, 1)
-energy = 2.41
-texture = SubResource("GradientTexture2D_k0gg1")
-texture_scale = 3.5
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/Button" to="VBoxContainer/MarginContainer2/Button" method="_on_pressed"]

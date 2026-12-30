@@ -65,6 +65,10 @@ texture = ExtResource("2_bk85g")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/MarginContainer2/VBoxContainer/TextureRect2" unique_id=726163130]
+position = Vector2(356, 281)
+texture = ExtResource("2_bk85g")
+
 [node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=557757437]
 layout_mode = 2
 size_flags_vertical = 3

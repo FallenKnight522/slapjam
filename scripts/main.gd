@@ -6,8 +6,8 @@ const SCENES := {
 	## TODO - remember where on root i left of and return there
 	"root_map": preload("res://scenes/RootMap.tscn"),
 	"cutting_board": preload("res://scenes/cutting_board.tscn"),
-	#"stove": preload("res://scenes/workstation_stove.tscn"),
-	#"stove": preload("res://scenes/workstation_stove.tscn"),
+	"serving_station": preload("res://scenes/ServingStation.tscn"),
+	"pantry": preload("res://scenes/Pantry.tscn"),
 	#"sink": preload("res://scenes/workstation_sink.tscn"),
 }
 
@@ -15,6 +15,9 @@ const SCENES := {
 var run_data: rundata
 var _current_scene: StationScene = null
 var _run_active: bool = false
+
+var scene_code = ""
+var player_pos = Vector2(0,0)
 
 func _ready() -> void:
 	start_new_run()
@@ -50,8 +53,16 @@ func switch_scene(scene_id: String) -> void:
 	active_scene.add_child(instance)
 
 	# 3. Wire communication
+	if(scene_id == "root_map"):
+		print("Setting pos:" + str(player_pos))
+		_current_scene.init_palyer(scene_code, player_pos)
+		_current_scene.exit_state.connect(save_root_map)
 	_current_scene.scene_requested.connect(switch_scene)
 	_current_scene.setup(run_data)
+	
+func save_root_map(scene: String, pos: Vector2):
+	scene_code = scene
+	player_pos = pos
 
 func _on_run_over(reason: String) -> void:
 	_run_active = false
