@@ -39,11 +39,11 @@ theme/custom_font="uid://df5diktr40m53"
 
 [input]
 
-move_left={
+move_up={
 "deadzone": 0.2,
 "events": []
 }
-move_right={
+move_down={
 "deadzone": 0.2,
 "events": []
 }

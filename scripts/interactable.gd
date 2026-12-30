@@ -3,6 +3,7 @@ class_name Interactable
 
 @onready var normal_sprite: Sprite2D = $Sprite2D
 @onready var button: TouchScreenButton = $TouchScreenButton
+@onready var pict: Sprite2D = $Sprite2D
 
 var player_in_range: bool = false
 
@@ -25,3 +26,6 @@ func _on_button_pressed() -> void:
 		
 func interraction():
 		print("Interaction with: ", name)
+
+func setpicture(picture):
+	pict.texture = picture

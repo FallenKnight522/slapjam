@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-@export var speed: float = 200.0
+@export var speed: float = 20.0
 
 @onready var interaction_area: Area2D = $InteractionArea
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -11,11 +12,10 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var direction = Input.get_axis("move_left", "move_right")
+	var direction = Input.get_axis("move_up", "move_down")
 
 	velocity.x = 0
 	velocity.y = direction * speed
-
 	move_and_slide()
 
 

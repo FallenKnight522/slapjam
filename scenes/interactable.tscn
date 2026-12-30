@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://crfhoxhcuc1lw"]
 
 [ext_resource type="Script" uid="uid://dcnbyuhm1e7ok" path="res://scripts/interactable.gd" id="1_ij5l6"]
-[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_8o6w2"]
+[ext_resource type="Texture2D" uid="uid://br06k40c3v5y4" path="res://assets/sprites/tablebig.png" id="2_w4xns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jcy0q"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+size = Vector2(3.4978137, 3.4978137)
 
 [node name="Interactable" type="Area2D" unique_id=1361813966]
 collision_layer = 2
@@ -15,15 +13,14 @@ monitoring = false
 script = ExtResource("1_ij5l6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=916947259]
-position = Vector2(64, 64)
+position = Vector2(10, 13.999999)
 scale = Vector2(8.005, 8.005)
 shape = SubResource("RectangleShape2D_61uux")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1013180498]
-modulate = Color(1, 0, 0, 1)
-texture = ExtResource("2_8o6w2")
+texture = ExtResource("2_w4xns")
 centered = false
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1093112889]
-texture_normal = SubResource("CompressedTexture2D_jcy0q")
-texture_pressed = ExtResource("2_8o6w2")
+modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
+texture_normal = ExtResource("2_w4xns")
