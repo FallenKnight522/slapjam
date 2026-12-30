@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnut6gw4d3g1b"]
+
+[ext_resource type="Script" uid="uid://cydxy1defnmvb" path="res://scenes/mobile_controls.gd" id="1_k8ypl"]
+
+[node name="MobileControls" type="CanvasLayer" unique_id=1998011472]
+script = ExtResource("1_k8ypl")

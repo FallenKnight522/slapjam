@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="SlapJam"
-run/main_scene="uid://c1lwv12x62w8o"
+run/main_scene="uid://ckgi0enlb6qcs"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,9 +21,10 @@ DialogueManager="*uid://c3rodes2l3gxb"
 
 [display]
 
-window/size/viewport_width=720
-window/size/viewport_height=1280
-window/stretch/mode="canvas_items"
+window/size/viewport_width=64
+window/size/viewport_height=128
+window/size/window_width_override=360
+window/size/window_height_override=720
 window/stretch/aspect="expand"
 window/handheld/orientation=1
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://18upufnba47d" path="res://scenes/Monster.tscn" id="1_qkgh0"]
 [ext_resource type="Texture2D" uid="uid://jlnmcq4dpraa" path="res://assets/sprites/Mriz.png" id="2_h3rka"]
+[ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="3_dvpyl"]
 
 [sub_resource type="Gradient" id="Gradient_6v3eu"]
 interpolation_mode = 2
@@ -26,3 +27,6 @@ texture = ExtResource("2_h3rka")
 position = Vector2(32, 64)
 energy = 0.75
 texture = SubResource("GradientTexture2D_61uux")
+
+[node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("3_dvpyl")]
+position = Vector2(32, 64)
