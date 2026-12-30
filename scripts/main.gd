@@ -17,11 +17,13 @@ const SCENES := {
 	"serving_station": preload("res://scenes/ServingStation.tscn"),
 	"pantry": preload("res://scenes/Pantry.tscn"),
 	"cellar": preload("res://scenes/Cellar.tscn"),
+	"death_screen": preload("res://scenes/DeathScreen.tscn"),
 }
 
 
 var run_data: rundata
 var _current_scene: StationScene = null
+var _death_screen: Node = null
 var _run_active: bool = false
 
 var scene_code = ""
@@ -56,6 +58,10 @@ func switch_scene(scene_id: String) -> void:
 		return
 
 	# 1. Clean up old scene & gestures
+	if is_instance_valid(_death_screen):
+		_death_screen.queue_free()
+		_death_screen = null
+
 	if _current_scene != null:
 		_current_scene._on_exit()
 		_current_scene.scene_requested.disconnect(switch_scene)
@@ -63,7 +69,13 @@ func switch_scene(scene_id: String) -> void:
 		_current_scene = null
 
 	# 2. Instantiate and mount new scene
-	var instance := SCENES[scene_id].instantiate() as StationScene
+	var node: Node = SCENES[scene_id].instantiate()
+	if scene_id == "death_screen" and not (node is StationScene):
+		_death_screen = node
+		active_scene.add_child(node)
+		return
+
+	var instance := node as StationScene
 	_current_scene = instance
 	active_scene.add_child(instance)
 
@@ -87,6 +99,9 @@ func _on_run_over(reason: String) -> void:
 	print("Run ended: ", reason)
 
 	update_clock()
+
+	if reason == "time_up":
+		start_death_sequence()
 
 
 func _on_hunger_changed(current: int) -> void:
@@ -154,3 +169,57 @@ func screen_shake() -> void:
 		original_offset,
 		shake_interval
 	)
+
+
+# DEATH SEQUENCE
+
+func start_death_sequence() -> void:
+	var layer := get_node_or_null("DeathLayer") as CanvasLayer
+	if layer == null:
+		layer = CanvasLayer.new()
+		layer.name = "DeathLayer"
+		add_child(layer)
+	layer.layer = 100
+	layer.show()
+
+	var black_screen := layer.get_node_or_null("BlackScreen") as ColorRect
+	if black_screen == null:
+		black_screen = ColorRect.new()
+		black_screen.name = "BlackScreen"
+		layer.add_child(black_screen)
+
+	black_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	black_screen.color = Color.BLACK
+	black_screen.modulate.a = 0.0
+	black_screen.mouse_filter = Control.MOUSE_FILTER_STOP
+	black_screen.show()
+	active_scene.process_mode = Node.PROCESS_MODE_DISABLED
+
+	var fade := create_tween()
+	fade.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fade.tween_property(black_screen, "modulate:a", 1.0, 2.0)
+	fade.finished.connect(_show_death_screen.bind(black_screen))
+
+	var camera := get_viewport().get_camera_2d()
+	if camera == null:
+		return
+
+	# Cancel the normal shake triggered by the last hunger tick.
+	if shake_tween and shake_tween.is_running():
+		shake_tween.kill()
+
+	var origin := camera.offset
+	var death_shake := create_tween()
+	for i in range(49):
+		var offset := Vector2(randi_range(-4, 4), randi_range(-4, 4))
+		death_shake.tween_property(camera, "offset", origin + offset, 0.04)
+	death_shake.tween_property(camera, "offset", origin, 0.04)
+
+
+func _show_death_screen(black_screen: ColorRect) -> void:
+	# Keep one fully black frame before revealing the new scene.
+	await get_tree().process_frame
+	active_scene.process_mode = Node.PROCESS_MODE_INHERIT
+	switch_scene("death_screen")
+	black_screen.hide()
+	black_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
