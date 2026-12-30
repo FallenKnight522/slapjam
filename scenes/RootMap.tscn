@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dey8hucjlcvdj" path="res://assets/sprites/Stair.png" id="9_pbgay"]
 [ext_resource type="PackedScene" uid="uid://eovl1jiudrk" path="res://scenes/interactablePantryDoor.tscn" id="10_1n3hr"]
 [ext_resource type="Script" uid="uid://cwxqivku3l5m" path="res://scripts/door.gd" id="12_oyjlc"]
-[ext_resource type="PackedScene" uid="uid://bq2i7qbjhlgo2" path="res://scenes/Clock.tscn" id="12_oyjlc"]
+[ext_resource type="PackedScene" uid="uid://bq2i7qbjhlgo2" path="res://scenes/Clock.tscn" id="13_ulx6b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
 size = Vector2(64, 6)
@@ -73,5 +73,5 @@ shape = SubResource("RectangleShape2D_61uux")
 position = Vector2(33, 131)
 shape = SubResource("RectangleShape2D_61uux")
 
-[node name="Node2D2" parent="." unique_id=1468933693 instance=ExtResource("12_oyjlc")]
+[node name="Node2D2" parent="." unique_id=1468933693 instance=ExtResource("13_ulx6b")]
 position = Vector2(55, 7)

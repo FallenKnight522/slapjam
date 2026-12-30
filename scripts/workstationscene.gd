@@ -1,6 +1,6 @@
 extends StationScene
 class_name  workstation
-@onready var inventory: Button = $inventory
+@onready var inventory: Button =$inventory 
 @export var station_name: String = ""
 var item_in_scene: ItemData	
 @onready var item_picture: Sprite2D = $iterm
@@ -53,8 +53,6 @@ func take_item():
 	
 func transform_item():
 		if !item_in_scene.empty_item() and item_in_scene.can_transform_at(station_name):
-			print(item_in_scene)
 			item_in_scene = item_in_scene.get_transformed(station_name)
-			#item_picture.texture = item_in_scene.icon
-			print(item_in_scene)
+			item_picture.texture = item_in_scene.icon
 	

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ct1l8bgt7rop4" path="res://scripts/workstation_blueprint.gd" id="1_bk85g"]
 [ext_resource type="Script" uid="uid://dn83fxpolsrdd" path="res://scripts/pantry.gd" id="1_f7b27"]
 [ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_f7b27"]
-[ext_resource type="PackedScene" uid="uid://cqsnf74meceo3" path="res://scenes/camera.tscn" id="4_anwtt"]
 [ext_resource type="Texture2D" uid="uid://dccrxphitb24g" path="res://assets/sprites/ServingStation1.png" id="5_f7b27"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_61uux"]
@@ -45,8 +44,6 @@ z_index = 1
 position = Vector2(0, 14.999999)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("2_f7b27")
-
-[node name="GameCamera" parent="." unique_id=1499934086 instance=ExtResource("4_anwtt")]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=738695328]
 z_index = -1
