@@ -13,4 +13,7 @@ display_name = "prepared_bread"
 icon = SubResource("AtlasTexture_4evvv")
 can_be_eaten = true
 hunger_restore = 2
+transforms = Dictionary[String, ExtResource("2_lwhtf")]({
+"cellar": null
+})
 metadata/_custom_type_script = "uid://d7suvmpsugv"

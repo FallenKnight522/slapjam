@@ -13,4 +13,7 @@ display_name = "Meat"
 icon = SubResource("AtlasTexture_f7b27")
 can_be_eaten = true
 hunger_restore = 4
+transforms = Dictionary[String, ExtResource("2_ge3xj")]({
+"cellar": null
+})
 metadata/_custom_type_script = "uid://d7suvmpsugv"
