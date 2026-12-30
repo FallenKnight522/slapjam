@@ -1,7 +1,6 @@
 extends workstation
 @onready var animation_player: AnimationPlayer = $"VBoxContainer_MarginContainer2_VBoxContainer_HBoxContainer#AnimationPlayer"
 var sedative_scene = 0
-@onready var input: Workstation = $InputManager
 
 
 func _ready() -> void:
@@ -26,5 +25,7 @@ func sedate():
 		sedative_scene = 0
 		animation_player.play("draw_sedative_3")
 		input.unbind_gesture("swipe_d")
+		await  animation_player.animation_finished
+		transform_item()
 	else:
 		push_warning("draw sedative in incorrect moment")

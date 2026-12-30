@@ -1,14 +1,16 @@
 extends Button
 @onready var pantry: workstation = $".."
-@export var icon2: Texture
+@export var item_num: int
+@export var item_count: int
+
+func  _ready() -> void:
+	if(item_count) <=0:
+		hide()
 
 func _on_pressed() -> void:
-	var item = ItemData.new()
-	var item2 = ItemData.new()
-	item.display_name = "apple"
-	item.icon = icon
-	item2.display_name = "cooked_appel"
-	item2.icon = icon2
-	item.transforms = { "serving_station" : item2, "pantry" : item  }
-	pantry.run_data.add_item(item)
-	pantry.wire_item()
+	if( item_count >= 1 && pantry.run_data.empty_item()):
+		pantry.run_data.add_item( pantry.items[item_num] )
+		pantry.wire_item()
+		if( item_count == 1):
+			hide()
+		item_count-=1

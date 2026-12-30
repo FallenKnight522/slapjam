@@ -4,6 +4,7 @@ class_name  workstation
 @export var station_name: String = ""
 var item_in_scene: ItemData	
 @onready var item_picture: Sprite2D = $iterm
+@onready var input: Workstation = $InputManager
 
 
 
@@ -49,3 +50,11 @@ func take_item():
 	item_in_scene = ItemData.new()
 	wire_item()
 	item_picture.hide()
+	
+func transform_item():
+		if !item_in_scene.empty_item() and item_in_scene.can_transform_at(station_name):
+			print(item_in_scene)
+			item_in_scene = item_in_scene.get_transformed(station_name)
+			#item_picture.texture = item_in_scene.icon
+			print(item_in_scene)
+	

@@ -1,8 +1,10 @@
-[gd_scene format=3 uid="uid://c7ydpa2atwe4h"]
+[gd_scene format=3 uid="uid://c1figdx70x2e2"]
 
 [ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_2gyt7"]
+[ext_resource type="Script" uid="uid://bv1kmpp8yudso" path="res://scripts/workstationscene.gd" id="2_cee65"]
 [ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="2_nos7h"]
 [ext_resource type="Texture2D" uid="uid://ch3iq5pr52tbx" path="res://assets/sprites/PrknoANoze.png" id="2_s25ri"]
+[ext_resource type="Script" uid="uid://cv31ne4wo4ayn" path="res://scripts/knife.gd" id="4_46jm8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_do8yp"]
 atlas = ExtResource("2_s25ri")
@@ -21,12 +23,14 @@ atlas = ExtResource("2_s25ri")
 region = Rect2(95, 87, 3, 16)
 
 [node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_2gyt7")]
+script = ExtResource("2_cee65")
+station_name = "cutting_board"
 
 [node name="inventory" parent="." index="1" unique_id=2127793836]
 offset_left = -32.0
 offset_top = 34.000004
-offset_right = -8.0
-offset_bottom = 58.000004
+offset_right = 688.0
+offset_bottom = 534.0
 icon = ExtResource("2_nos7h")
 
 [node name="Knife" type="Button" parent="." index="5" unique_id=1142861997]
@@ -36,6 +40,7 @@ offset_top = -32.0
 offset_right = 8.0
 offset_bottom = -7.0
 icon = SubResource("AtlasTexture_do8yp")
+script = ExtResource("4_46jm8")
 
 [node name="CuttingBoard" type="Sprite2D" parent="." index="6" unique_id=1032143526]
 position = Vector2(0, 16)
@@ -50,3 +55,5 @@ centered = false
 position = Vector2(16, -32)
 texture = SubResource("AtlasTexture_sc6p0")
 centered = false
+
+[connection signal="pressed" from="Knife" to="Knife" method="_on_pressed"]
