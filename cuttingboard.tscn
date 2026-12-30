@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cf83lpkv4lx5r"]
+
+[ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_2gyt7"]
+[ext_resource type="Texture2D" uid="uid://ch3iq5pr52tbx" path="res://assets/sprites/PrknoANoze.png" id="2_s25ri"]
+[ext_resource type="Script" uid="uid://bv1kmpp8yudso" path="res://scripts/workstationscene.gd" id="2_sl5qw"]
+[ext_resource type="Script" uid="uid://ct1l8bgt7rop4" path="res://scripts/workstation_blueprint.gd" id="3_r6x8w"]
+
+[sub_resource type="Gradient" id="Gradient_8lhy8"]
+interpolation_mode = 2
+colors = PackedColorArray(0.6, 0.6, 0.6, 0, 0.4, 0.4, 0.4, 0.8666667)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do8yp"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(90, 151, 8, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72l0m"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(5, 148, 54, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvf17"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(94, 23, 4, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sc6p0"]
+atlas = ExtResource("2_s25ri")
+region = Rect2(95, 87, 3, 16)
+
+[node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_2gyt7")]
+script = ExtResource("2_sl5qw")
+
+[node name="Button" type="Button" parent="." index="0" unique_id=2074540245]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -61.0
+offset_right = 29.0
+offset_bottom = -44.0
+theme_override_font_sizes/font_size = 8
+text = "LEAVE"
+
+[node name="inventory" parent="." index="1" unique_id=2127793836]
+offset_left = -12.0
+offset_top = 36.0
+offset_right = 12.0
+offset_bottom = 60.0
+scale = Vector2(1, 1)
+
+[node name="Node2D" type="Node2D" parent="." index="2" unique_id=648703087]
+script = ExtResource("3_r6x8w")
+
+[node name="SwipeTrail" type="Line2D" parent="Node2D" index="0" unique_id=864126052]
+z_index = 10
+width = 18.0
+gradient = SubResource("Gradient_8lhy8")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Knife" type="Button" parent="." index="5" unique_id=1142861997]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = -7.0
+icon = SubResource("AtlasTexture_do8yp")
+
+[node name="CuttingBoard" type="Sprite2D" parent="." index="6" unique_id=1032143526]
+position = Vector2(0, 16)
+texture = SubResource("AtlasTexture_72l0m")
+
+[node name="KnifeDecor" type="Sprite2D" parent="." index="7" unique_id=7868326]
+position = Vector2(-24, -32)
+texture = SubResource("AtlasTexture_jvf17")
+centered = false
+
+[node name="KnifeDecor2" type="Sprite2D" parent="." index="8" unique_id=86518433]
+position = Vector2(16, -32)
+texture = SubResource("AtlasTexture_sc6p0")
+centered = false
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="gesture_detected" from="Node2D" to="Node2D" method="_dispatch_gesture"]
