@@ -1,9 +1,7 @@
 extends Resource
 class_name ItemData
 
-@export var id: StringName = &""
 @export var display_name: String = ""
-@export_multiline var description: String = ""
 @export var icon: Texture2D
 
 # What can be done with it (tags or interaction rules)
@@ -12,7 +10,7 @@ class_name ItemData
 @export var hunger_restore: int = 0
 
 # Optional: map a workstation ID -> resulting item when processed
-@export var transforms: Dictionary = {} # e.g. {"stove": preload("res://items/cooked_meat.tres")}
+@export var transforms: Dictionary[String, ItemData] = {} # e.g. {"stove": preload("res://items/cooked_meat.tres")}
 
 func has_tag(tag: StringName) -> bool:
 	return tags.has(tag)

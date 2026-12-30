@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://8q41ffos2ue4"]
+
+[ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="1_xmv7l"]
+[ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="2_5kqgm"]
+[ext_resource type="Resource" uid="uid://m1owj6cq73yu" path="res://items/new_resource.tres" id="3_rj1s8"]
+
+[resource]
+script = ExtResource("2_5kqgm")
+display_name = "apple"
+icon = ExtResource("1_xmv7l")
+transforms = Dictionary[String, ExtResource("2_5kqgm")]({
+"serving_station": ExtResource("3_rj1s8")
+})
+metadata/_custom_type_script = "uid://d7suvmpsugv"

@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://wjpiqvhg03cp" path="res://assets/sprites/HallwayEmpty.png" id="9_a76en"]
 [ext_resource type="Texture2D" uid="uid://dey8hucjlcvdj" path="res://assets/sprites/Stair.png" id="9_pbgay"]
 [ext_resource type="PackedScene" uid="uid://eovl1jiudrk" path="res://scenes/interactablePantryDoor.tscn" id="10_1n3hr"]
+[ext_resource type="Script" uid="uid://cwxqivku3l5m" path="res://scripts/door.gd" id="12_oyjlc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61uux"]
 size = Vector2(64, 6)
@@ -21,6 +22,7 @@ anchors_preset = 0
 script = ExtResource("1_3fihw")
 
 [node name="Node2D" parent="." unique_id=359680661 instance=ExtResource("1_28uxv")]
+z_index = 1
 
 [node name="door" parent="." unique_id=1361813966 instance=ExtResource("2_5xh6j")]
 position = Vector2(568, 152)
@@ -34,19 +36,19 @@ anchor_mode = 0
 [node name="CuttingBoard" parent="." unique_id=1300599588 instance=ExtResource("2_5xh6j")]
 position = Vector2(39, 48)
 script = ExtResource("4_xnm33")
-goto = ""
+goto = "cutting_board"
 picture = ExtResource("7_20aud")
 
 [node name="ServingBoard" parent="." unique_id=753033584 instance=ExtResource("2_5xh6j")]
 position = Vector2(35, 22)
 script = ExtResource("4_xnm33")
-goto = ""
+goto = "serving_station"
 picture = ExtResource("8_8n1rh")
 
 [node name="Stairs" parent="." unique_id=1668249928 instance=ExtResource("2_5xh6j")]
 position = Vector2(16, 0)
 script = ExtResource("4_xnm33")
-goto = ""
+goto = "cellar"
 picture = ExtResource("9_pbgay")
 
 [node name="HallwayEmpty" type="Sprite2D" parent="." unique_id=401145948]
@@ -56,6 +58,8 @@ texture = ExtResource("9_a76en")
 
 [node name="DoorPantry" parent="." unique_id=590598470 instance=ExtResource("10_1n3hr")]
 position = Vector2(2, 27)
+script = ExtResource("12_oyjlc")
+goto = "pantry"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=49917493]
 position = Vector2(-1, 0)

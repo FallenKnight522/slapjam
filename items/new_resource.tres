@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://m1owj6cq73yu"]
+
+[ext_resource type="Texture2D" uid="uid://bpv4g2wvd44di" path="res://icon.svg" id="1_mdsvg"]
+[ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="2_5dyr6"]
+
+[resource]
+script = ExtResource("2_5dyr6")
+display_name = "apple2"
+icon = ExtResource("1_mdsvg")
+metadata/_custom_type_script = "uid://d7suvmpsugv"

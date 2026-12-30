@@ -8,7 +8,7 @@ const SCENES := {
 	"cutting_board": preload("res://scenes/cuttingboard.tscn"),
 	"serving_station": preload("res://scenes/ServingStation.tscn"),
 	"pantry": preload("res://scenes/Pantry.tscn"),
-	#"sink": preload("res://scenes/workstation_sink.tscn"),
+	"cellar": preload("res://scenes/Cellar.tscn"),
 }
 
 
@@ -17,7 +17,7 @@ var _current_scene: StationScene = null
 var _run_active: bool = false
 
 var scene_code = ""
-var player_pos = Vector2(0,0)
+var player_pos = Vector2(32,64)
 
 func _ready() -> void:
 	start_new_run()

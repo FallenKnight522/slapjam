@@ -1,4 +1,5 @@
 extends workstation
+@export var items: Array[ ItemData ]
 
 
 # Called when the node enters the scene tree for the first time.

@@ -3,26 +3,86 @@
 [ext_resource type="PackedScene" uid="uid://blm4tw7hhr2ys" path="res://scenes/workstation_blueprint.tscn" id="1_sme7c"]
 [ext_resource type="Texture2D" uid="uid://d4kqwrlh5om4f" path="res://assets/sprites/Pantry.png" id="2_6v2oc"]
 [ext_resource type="Texture2D" uid="uid://bwdoxxwkgkn1u" path="res://assets/sprites/Bez názvu.png" id="2_k0gg1"]
+[ext_resource type="Resource" uid="uid://8q41ffos2ue4" path="res://items/apple.tres" id="3_3milo"]
 [ext_resource type="Script" uid="uid://bt048ngnird0m" path="res://scripts/apple.gd" id="3_qbij2"]
-[ext_resource type="Texture2D" uid="uid://cpjrxywf58tx0" path="res://reports/report_1/css/logo.png" id="4_qbij2"]
+[ext_resource type="Script" uid="uid://d7suvmpsugv" path="res://scripts/item.gd" id="5_3milo"]
 
 [node name="WorkstationBlueprint" unique_id=1093671012 instance=ExtResource("1_sme7c")]
+items = Array[ExtResource("5_3milo")]([ExtResource("3_3milo")])
 station_name = "pantry"
 
 [node name="VBoxContainer_MarginContainer2#Button" type="Button" parent="." index="1" unique_id=1246569412]
 layout_mode = 0
-offset_left = -22.0
-offset_top = -13.0
-offset_right = -6.0
-offset_bottom = 3.0
+offset_left = -20.0
+offset_top = -18.0
+offset_right = -4.0
+offset_bottom = -2.0
 icon = ExtResource("2_k0gg1")
 alignment = 0
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("3_qbij2")
-icon2 = ExtResource("4_qbij2")
+item_num = 4
 
-[node name="Background" parent="." index="5" unique_id=738695328]
+[node name="VBoxContainer_MarginContainer2#Button2" type="Button" parent="." index="2" unique_id=1418174906]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 23.0
+offset_bottom = 21.0
+icon = ExtResource("2_k0gg1")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_qbij2")
+item_num = 3
+
+[node name="VBoxContainer_MarginContainer2#Button3" type="Button" parent="." index="3" unique_id=1914898408]
+layout_mode = 0
+offset_left = -19.0
+offset_top = 6.0
+offset_right = -3.0
+offset_bottom = 22.0
+icon = ExtResource("2_k0gg1")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_qbij2")
+item_num = 2
+
+[node name="VBoxContainer_MarginContainer2#Button4" type="Button" parent="." index="4" unique_id=1388001225]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -19.0
+offset_right = 22.0
+offset_bottom = -3.0
+icon = ExtResource("2_k0gg1")
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_qbij2")
+item_num = 1
+
+[node name="VBoxContainer_MarginContainer2#Button5" type="Button" parent="." index="5" unique_id=1138687961]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -45.0
+offset_right = 9.0
+offset_bottom = -29.0
+alignment = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_qbij2")
+item_count = 2
+
+[node name="iterm" parent="." index="7" unique_id=1844090610]
+visible = false
+
+[node name="Background" parent="." index="9" unique_id=738695328]
 texture = ExtResource("2_6v2oc")
 
 [connection signal="pressed" from="VBoxContainer_MarginContainer2#Button" to="VBoxContainer_MarginContainer2#Button" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer_MarginContainer2#Button2" to="VBoxContainer_MarginContainer2#Button2" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer_MarginContainer2#Button3" to="VBoxContainer_MarginContainer2#Button3" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer_MarginContainer2#Button4" to="VBoxContainer_MarginContainer2#Button4" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer_MarginContainer2#Button5" to="VBoxContainer_MarginContainer2#Button5" method="_on_pressed"]
