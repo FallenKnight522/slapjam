@@ -7,5 +7,4 @@ func init_palyer(scene: String, pos: Vector2):
 	
 func _on_exit() -> void:
 	exit_state.emit("", player.get_pos())
-	print("Setting pos:" + str(player.get_pos()))
 	
