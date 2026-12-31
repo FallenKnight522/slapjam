@@ -8,7 +8,7 @@ signal invalid_inventory_action(items: ItemData)
 signal run_over(reason: String)
 
 var item_count = [3,5,0,0,0]
-var sedated = 8
+var sedated = 11
 var max_hunger: int = 10
 var hunger: int = max_hunger
 var time_left: float = 180.0
@@ -50,6 +50,6 @@ func remove_item() -> void:
 func empty_item():
 	return item.empty_item()
 
-func change_hunger(amount: ):
+func change_hunger(amount: int):
 	hunger = clampi(amount + hunger, 0, max_hunger)
 	hunger_changed.emit(hunger)

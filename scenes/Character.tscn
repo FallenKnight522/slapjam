@@ -98,7 +98,7 @@ shape = SubResource("RectangleShape2D_61uux")
 
 [node name="InteractionArea" type="Area2D" parent="CharacterBody2D" unique_id=991276479]
 position = Vector2(1, 1)
-scale = Vector2(0.24, 0.24)
+scale = Vector2(-0.36000004, 0.11999876)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

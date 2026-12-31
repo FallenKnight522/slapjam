@@ -1,42 +1,137 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d4j03ll7iiara"]
 
 [sub_resource type="GDScript" id="GDScript_rilrq"]
 script/source = "extends Node2D
 
 # Vertical movement of the eyes in the 12-frame Popel sprite sheet.
 const LIFT = [0, 0, 1, 2, 3, 3, 3, 2, 2, 1, 0, 0]
+
 @onready var monster := get_parent() as AnimatedSprite2D
+@onready var left_eye: PointLight2D = $LeftEye
+@onready var right_eye: PointLight2D = $RightEye
+
+@export_group(\"Sedation\")
+@export var max_sedated: float = 11.0
+@export var fade_duration: float = 1.0
+
+var run_data: rundata
+
+var original_left_energy: float
+var original_right_energy: float
+
+var last_sedated: float
+var energy_tween: Tween
+
 
 func _ready() -> void:
- if monster == null:
-  push_error(\"Place EyeLights directly under AnimatedSprite2D.\")
-  return
- monster.frame_changed.connect(_sync)
- monster.animation_changed.connect(_sync)
- _sync()
+	if monster == null:
+		push_error(\"Place EyeLights directly under AnimatedSprite2D.\")
+		return
+
+	original_left_energy = left_eye.energy
+	original_right_energy = right_eye.energy
+
+	monster.frame_changed.connect(_sync)
+	monster.animation_changed.connect(_sync)
+
+	_sync()
+
+	_find_run_data.call_deferred()
+
+
+func _find_run_data() -> void:
+	var ancestor := get_parent()
+
+	while ancestor != null:
+		var data = ancestor.get(\"run_data\")
+
+		if data is rundata:
+			run_data = data
+			last_sedated = run_data.sedated
+			_update_energy(true)
+			return
+
+		ancestor = ancestor.get_parent()
+
+
+func _process(_delta: float) -> void:
+	if run_data == null:
+		return
+
+	if run_data.sedated != last_sedated:
+		last_sedated = run_data.sedated
+		_update_energy(false)
+
+
+func _update_energy(instant: bool) -> void:
+	var ratio := clampf(
+		float(run_data.sedated) / max_sedated,
+		0.0,
+		1.0
+	)
+
+	var target_left := original_left_energy * ratio
+	var target_right := original_right_energy * ratio
+
+	if energy_tween and energy_tween.is_running():
+		energy_tween.kill()
+
+	if instant:
+		left_eye.energy = target_left
+		right_eye.energy = target_right
+		return
+
+	energy_tween = create_tween()
+	energy_tween.set_parallel(true)
+	energy_tween.set_trans(Tween.TRANS_SINE)
+	energy_tween.set_ease(Tween.EASE_IN_OUT)
+
+	energy_tween.tween_property(
+		left_eye,
+		\"energy\",
+		target_left,
+		fade_duration
+	)
+
+	energy_tween.tween_property(
+		right_eye,
+		\"energy\",
+		target_right,
+		fade_duration
+	)
+
 
 func _sync() -> void:
- if monster == null or monster.sprite_frames == null:
-  return
- var frames := monster.sprite_frames
- var anim := monster.animation
- if not frames.has_animation(anim) or frames.get_frame_count(anim) != LIFT.size():
-  hide()
-  return
- show()
- var origin := monster.offset
- if monster.centered:
-  origin -= Vector2(32,64)
- var left := Vector2(21.2,45.8 - LIFT[monster.frame])
- var right := Vector2(40.4,42.4 - LIFT[monster.frame])
- if monster.flip_h:
-  left.x = 64 - left.x
-  right.x = 64 - right.x
- if monster.flip_v:
-  left.y = 128 - left.y
-  right.y = 128 - right.y
- $LeftEye.position = origin + left
- $RightEye.position = origin + right
+	if monster == null or monster.sprite_frames == null:
+		return
+
+	var frames := monster.sprite_frames
+	var anim := monster.animation
+
+	if not frames.has_animation(anim) or frames.get_frame_count(anim) != LIFT.size():
+		hide()
+		return
+
+	show()
+
+	var origin := monster.offset
+
+	if monster.centered:
+		origin -= Vector2(32,64)
+
+	var left := Vector2(21.2,45.8 - LIFT[monster.frame])
+	var right := Vector2(40.4,42.4 - LIFT[monster.frame])
+
+	if monster.flip_h:
+		left.x = 64 - left.x
+		right.x = 64 - right.x
+
+	if monster.flip_v:
+		left.y = 128 - left.y
+		right.y = 128 - right.y
+
+	left_eye.position = origin + left
+	right_eye.position = origin + right
 "
 
 [sub_resource type="Gradient" id="Gradient_7l4nk"]
@@ -55,13 +150,13 @@ script = SubResource("GDScript_rilrq")
 [node name="LeftEye" type="PointLight2D" parent="." unique_id=1116321174]
 position = Vector2(-10.8, -18.2)
 color = Color(1, 0.0627451, 0.0627451, 1)
-energy = 1.65
+energy = 2.0
 texture = SubResource("GradientTexture2D_76l13")
 texture_scale = 0.25
 
 [node name="RightEye" type="PointLight2D" parent="." unique_id=1348392249]
 position = Vector2(8.4, -21.6)
 color = Color(1, 0.0627451, 0.0627451, 1)
-energy = 1.65
+energy = 2.0
 texture = SubResource("GradientTexture2D_76l13")
 texture_scale = 0.25
