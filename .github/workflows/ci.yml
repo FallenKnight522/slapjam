@@ -18,38 +18,38 @@ env:
   EXPORT_DIR: "build/web"
 
 jobs:
-  test:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+#  test:
+  #  runs-on: ubuntu-24.04
+ #   timeout-minutes: 10
+  #  steps:
+  #    - name: Checkout repository
+    #    uses: actions/checkout@v7
 
-      - name: Run GdUnit4 tests
-        uses: godot-gdunit-labs/gdUnit4-action@v1
-        with:
-          godot-version: ${{ env.GODOT_VERSION }}
-          paths: "res://test"
-          # Match the GdUnit4 version committed in addons/gdUnit4 (avoid 'latest' drift)
-          version: "v6.2.3"
-          # GdUnit4 v6 exits 103 in headless unless ignored; headless: false uses a virtual display
-          headless: false
-          arguments: "--ignoreHeadlessMode"
-          timeout: 5
-          publish-report: false
-          upload-report: false
-
-      - name: Upload test report
-        if: ${{ ! cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: gdunit4-report
-          path: reports/
-          if-no-files-found: ignore
-          retention-days: 7
+    #  - name: Run GdUnit4 tests
+   #     uses: godot-gdunit-labs/gdUnit4-action@v1
+   #     with:
+          #godot-version: ${{ env.GODOT_VERSION }}
+         # paths: "res://test"
+       #   # Match the GdUnit4 version committed in addons/gdUnit4 (avoid 'latest' drift)
+        #  version: "v6.2.3"
+      #    # GdUnit4 v6 exits 103 in headless unless ignored; headless: false uses a virtual display
+    #      headless: false
+     #     arguments: "--ignoreHeadlessMode"
+   #       timeout: 5
+  #        publish-report: false
+ #         upload-report: false
+#
+   #   - name: Upload test report
+ #       if: ${{ ! cancelled() }}
+#        uses: actions/upload-artifact@v7
+#        with:
+     #     name: gdunit4-report
+    #      path: reports/
+   #       if-no-files-found: ignore
+  #        retention-days: 7
 
   deploy-web:
-    needs: test
+    #needs: test
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15

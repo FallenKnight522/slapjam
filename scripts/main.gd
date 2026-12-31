@@ -6,6 +6,8 @@ extends Control
 @export var shake_strength: float = 1.0
 @export var shake_duration: float = 0.3
 @export var shake_interval: float = 0.05
+@export var haptic_enabled: bool = true
+@export var hunger_haptic_ms: int = 180
 
 @export_range(0.0, 3.0, 0.05) var pre_jumpscare_duration: float = 0.8
 
@@ -150,6 +152,8 @@ func screen_shake() -> void:
 	if shake_tween and shake_tween.is_running():
 		return
 
+	_trigger_haptic(hunger_haptic_ms)
+
 	var original_offset := camera.offset
 	var steps := int(shake_duration / shake_interval)
 
@@ -225,6 +229,11 @@ func start_death_sequence() -> void:
 func _start_death_shake() -> void:
 	if pre_jumpscare_duration <= 0.0:
 		return
+
+	# Fires even if the active scene has no Camera2D, and typically
+	# overrides any shorter hunger-tick buzz on the final second.
+	_trigger_haptic(roundi(pre_jumpscare_duration * 1000.0))
+
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:
 		await get_tree().create_timer(pre_jumpscare_duration).timeout
@@ -258,3 +267,8 @@ func _show_death_screen(black_screen: ColorRect) -> void:
 	await reveal.finished
 	black_screen.hide()
 	black_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _trigger_haptic(duration_ms: int) -> void:
+	if not haptic_enabled or duration_ms <= 0:
+		return
+	Input.vibrate_handheld(duration_ms)
