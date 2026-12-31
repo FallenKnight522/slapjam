@@ -333,6 +333,21 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kle11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kle11")
 }],
 "loop": 1,
 "name": &"default",
@@ -340,5 +355,6 @@ animations = [{
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=2090765323]
+modulate = Color(1, 1, 1, 0.64705884)
 sprite_frames = SubResource("SpriteFrames_61uux")
 frame_progress = 0.8820094

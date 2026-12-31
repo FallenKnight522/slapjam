@@ -1,11 +1,18 @@
 extends workstation
 @onready var hunger_bar: CanvasLayer = $CanvasLayer/HungerBar
 var sedated = 8
+@onready var tutorial: AnimatedSprite2D =  $CanvasLayer/AnimatedSprite2D
+
+func  _ready() -> void:
+	tutorial.hide()
 
 func enable_procesing():
 	input.bind_gesture("swipe_u", feed)
+	if item_in_scene.can_be_eaten:
+		tutorial.show()
 func disable_procesing():
 	input.unbind_gesture("swipe_u")
+	tutorial.hide()
 
 
 func feed():

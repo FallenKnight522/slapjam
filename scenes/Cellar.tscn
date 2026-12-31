@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dph5aeqwrdt3b" path="res://scripts/cellar.gd" id="2_ewuv7"]
 [ext_resource type="Texture2D" uid="uid://jlnmcq4dpraa" path="res://assets/sprites/Mriz.png" id="2_h3rka"]
 [ext_resource type="PackedScene" uid="uid://c2a8fc351kkyn" path="res://scenes/HungerBar.tscn" id="2_py0ir"]
+[ext_resource type="PackedScene" uid="uid://dk7h06ps3lcwc" path="res://scenes/StraightArrow.tscn" id="6_4otqf"]
 
 [sub_resource type="Gradient" id="Gradient_6v3eu"]
 interpolation_mode = 2
@@ -21,10 +22,18 @@ fill_to = Vector2(0.74347824, 0.82608694)
 script = ExtResource("2_ewuv7")
 station_name = "cellar"
 
-[node name="HungerBar" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="0" unique_id=1081968248 instance=ExtResource("2_py0ir")]
+[node name="AnimatedSprite2D" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="0" unique_id=1179727993 instance=ExtResource("6_4otqf")]
+z_index = 1
+position = Vector2(0, 11)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+autoplay = "default"
+frame_progress = 0.19411395
+
+[node name="HungerBar" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="1" unique_id=1081968248 instance=ExtResource("2_py0ir")]
 visible = true
 
-[node name="exit" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="1" unique_id=2074540245]
+[node name="exit" parent="CanvasLayer" parent_id_path=PackedInt32Array(1317011128) index="2" unique_id=2074540245]
 offset_left = -19.0
 offset_top = -46.0
 offset_right = 15.0

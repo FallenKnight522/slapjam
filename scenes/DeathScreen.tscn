@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ronkuxlswept"]
 
 [ext_resource type="Texture2D" uid="uid://bhiwmxl3k4en7" path="res://assets/sprites/DeadScreen.png" id="1_58ct5"]
-[ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scenes/button.gd" id="2_5034k"]
+[ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scripts/button.gd" id="2_5034k"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_biyii"]
 blend_mode = 1
