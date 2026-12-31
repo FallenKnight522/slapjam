@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://j7ymxknuyl3w"]
 
+[ext_resource type="Script" uid="uid://bevfry206gge4" path="res://scripts/StationScene.gd" id="1_dr4xp"]
 [ext_resource type="Texture2D" uid="uid://d4f8g2icioonn" path="res://assets/sprites/SleepingArnie.png" id="1_lxj87"]
-[ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scenes/button.gd" id="2_natoe"]
+[ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scripts/button.gd" id="2_natoe"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4jhjk"]
 blend_mode = 1
@@ -17,7 +18,10 @@ fill = 1
 fill_from = Vector2(0.44347826, 0.49565217)
 fill_to = Vector2(0.90434784, 0.16521738)
 
-[node name="Node2D" type="Node2D" unique_id=391235924]
+[node name="Node2D" type="Control" unique_id=1645040237]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_dr4xp")
 
 [node name="DeadScreen" type="Sprite2D" parent="." unique_id=966678043]
 texture = ExtResource("1_lxj87")

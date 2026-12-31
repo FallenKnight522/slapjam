@@ -6,7 +6,7 @@ var item_in_scene: ItemData
 @onready var item_picture: Sprite2D = $iterm
 @onready var input: Workstation = $InputManager
 
-
+signal item_changed()
 
 func _on_button_pressed() -> void:
 	scene_requested.emit("root_map")
@@ -15,6 +15,7 @@ func _on_enter() -> void:
 	item_in_scene = ItemData.new()
 	item_picture.hide()
 	wire_item()
+	
 
 func wire_item():
 	inventory.icon = run_data.item.icon
@@ -56,7 +57,7 @@ func take_item():
 	item_picture.hide()
 	
 func transform_item():
-		if !item_in_scene.empty_item() and item_in_scene.can_transform_at(station_name):
-			item_in_scene = item_in_scene.get_transformed(station_name)
-			item_picture.texture = item_in_scene.icon
-	
+	if !item_in_scene.empty_item() and item_in_scene.can_transform_at(station_name):
+		item_in_scene = item_in_scene.get_transformed(station_name)
+		item_picture.texture = item_in_scene.icon
+		item_changed.emit()

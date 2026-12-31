@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bot7f0oyrk776" path="res://assets/sprites/ArniePixel.tres" id="2_0r1s6"]
 [ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scenes/button.gd" id="2_5034k"]
 
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_biyii"]
 blend_mode = 1
 light_mode = 1

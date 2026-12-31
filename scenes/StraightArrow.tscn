@@ -158,5 +158,6 @@ animations = [{
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1179727993]
+modulate = Color(1, 1, 1, 0.64705884)
 sprite_frames = SubResource("SpriteFrames_61uux")
 frame_progress = 0.7066063
