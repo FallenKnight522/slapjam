@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ronkuxlswept"]
 
 [ext_resource type="Texture2D" uid="uid://bhiwmxl3k4en7" path="res://assets/sprites/DeadScreen.png" id="1_58ct5"]
+[ext_resource type="FontFile" uid="uid://bot7f0oyrk776" path="res://assets/sprites/ArniePixel.tres" id="2_0r1s6"]
 [ext_resource type="Script" uid="uid://bdqk0mgf8yxtm" path="res://scenes/button.gd" id="2_5034k"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_biyii"]
@@ -30,22 +31,27 @@ layer = 2
 follow_viewport_enabled = true
 
 [node name="Label" type="Label" parent="UI" unique_id=404601571]
-offset_left = -55.0
-offset_top = -56.0
-offset_right = 55.0
-offset_bottom = -35.0
-theme_override_font_sizes/font_size = 7
-text = "You failed to FEED
+texture_filter = 1
+offset_left = -53.0
+offset_top = -53.0
+offset_right = 54.595
+offset_bottom = -29.0
+theme_override_fonts/font = ExtResource("2_0r1s6")
+theme_override_font_sizes/font_size = 6
+text = "You failed to
+ FEED
  Arnie in time"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Button" type="Button" parent="UI" unique_id=1037429995]
+texture_filter = 1
 offset_left = -16.0
 offset_top = 44.0
 offset_right = 16.0
 offset_bottom = 61.0
-theme_override_font_sizes/font_size = 7
+theme_override_fonts/font = ExtResource("2_0r1s6")
+theme_override_font_sizes/font_size = 6
 text = "Restart"
 script = ExtResource("2_5034k")
 metadata/_edit_use_anchors_ = true

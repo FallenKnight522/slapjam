@@ -149,14 +149,14 @@ grow_horizontal = 0
 grow_vertical = 2
 
 [node name="Up_Button" type="TouchScreenButton" parent="." unique_id=2099629193]
-position = Vector2(40, 80)
+position = Vector2(40, 72)
 rotation = 1.5707964
 texture_normal = SubResource("CompressedTexture2D_fwsyb")
 shape_centered = false
 action = "move_up"
 
 [node name="Down_Button" type="TouchScreenButton" parent="." unique_id=57882218]
-position = Vector2(40, 98)
+position = Vector2(40, 90)
 rotation = 1.5707964
 texture_normal = ExtResource("3_apuoc")
 shape_centered = false
