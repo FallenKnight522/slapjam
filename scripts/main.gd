@@ -36,7 +36,7 @@ var player_pos = Vector2(32,64)
 
 
 func _ready() -> void:
-	start_new_run()
+	pass
 
 
 func start_new_run() -> void:
