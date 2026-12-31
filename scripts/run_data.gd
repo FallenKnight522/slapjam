@@ -8,6 +8,7 @@ signal invalid_inventory_action(items: ItemData)
 signal run_over(reason: String)
 
 var item_count = [3,5,0,0,0]
+var sedated = 8
 var max_hunger: int = 10
 var hunger: int = max_hunger
 var time_left: float = 180.0

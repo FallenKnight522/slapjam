@@ -20,6 +20,7 @@ const SCENES := {
 	"pantry": preload("res://scenes/Pantry.tscn"),
 	"cellar": preload("res://scenes/Cellar.tscn"),
 	"death_screen": preload("res://scenes/DeathScreen.tscn"),
+	"victory" : preload("res://scenes/LevelFinished.tscn")
 }
 
 
@@ -104,6 +105,8 @@ func _on_run_over(reason: String) -> void:
 
 	if reason == "time_up":
 		start_death_sequence()
+	elif reason == "win":
+		switch_scene("victory")
 
 
 func _on_hunger_changed(current: int) -> void:
